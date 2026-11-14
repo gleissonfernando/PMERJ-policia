@@ -3,7 +3,7 @@
  * (/api/<id>/…) — é assim que o servidor sabe de qual módulo veio cada requisição.
  */
 export const MODULOS = [
-  { id: "set", nome: "Pedir Set", grupo: "Efetivo" },
+  { id: "funcional", nome: "Funcional", grupo: "Efetivo" },
   { id: "ponto", nome: "Bate-ponto", grupo: "Efetivo" },
   { id: "horas", nome: "Sistema de Horas", grupo: "Efetivo" },
   { id: "hierarquia", nome: "Hierarquia", grupo: "Efetivo" },

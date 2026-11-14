@@ -16,7 +16,7 @@ export interface HierarquiaConfig {
   cor: number
   rodape: string
   mostrarVagos: boolean
-  /** patentes = níveis puxados do Pedir Set (+ extras acima) · manual = só a lista montada aqui. */
+  /** patentes = níveis puxados do Funcional (+ extras acima) · manual = só a lista montada aqui. */
   origem: 'patentes' | 'manual'
   /** Emoji de cada patente no painel (patenteId → emoji). */
   emojisPatentes: Record<string, string>
@@ -42,7 +42,7 @@ export interface HierarquiaEstado {
   gateway: GatewayStatus
   arvore: NivelMontado[] | null
   limites: { niveis: number; titulo: number; tituloNivel: number; rodape: number }
-  /** Patentes do Pedir Set (da mais baixa para a mais alta). */
+  /** Patentes do Funcional (da mais baixa para a mais alta). */
   patentes: Array<{ id: string; nome: string; prefixo: string; cargoId: string | null }>
   niveisEfetivos: Array<Nivel & { patenteId?: string }>
   cargos: Cargo[]

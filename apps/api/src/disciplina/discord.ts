@@ -4,8 +4,8 @@ import { guardarAnexosSimples } from "./anexos.js";
 import { deleteMessage, editInteractionReply, editMessage, FLAG_COMPONENTS_V2, FLAG_EPHEMERAL, getMember, interactionCallback, postMessage, type MessageBody } from "../discord/bot.js";
 import type { RawInteraction, RawMensagem } from "../discord/gateway.js";
 import { prever, promover, MENSAGEM_ERRO as ERRO_PROMOCAO } from "../promocao/service.js";
-import { brasao, cabecalho } from "../set/brasao.js";
-import { setStore } from "../set/store.js";
+import { brasao, cabecalho } from "../funcional/brasao.js";
+import { setStore } from "../funcional/store.js";
 import {
   abrirReuniao,
   aplicarAdvertencia,

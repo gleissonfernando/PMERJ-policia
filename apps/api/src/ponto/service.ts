@@ -15,8 +15,8 @@ import {
 } from "../discord/bot.js";
 import { vozAtual, type RawMensagem, type VozEvento } from "../discord/gateway.js";
 import { env } from "../env.js";
-import { brasao, cabecalho } from "../set/brasao.js";
-import { setStore } from "../set/store.js";
+import { brasao, cabecalho } from "../funcional/brasao.js";
+import { setStore } from "../funcional/store.js";
 import { verificarHoras } from "../horas/service.js";
 import { lembrarAssuncao } from "./lembrete.js";
 import { pontoStore, type Ajuste, type MensagemFixa, type OrigemPonto, type Ponto, type Quem } from "./store.js";
@@ -64,7 +64,7 @@ const avatarUrl = (id: string, avatar: string | null) =>
 /* ---------- Permissões (por cargo) ---------- */
 
 const tem = (lista: string[], roles: string[]) => lista.length > 0 && roles.some((r) => lista.includes(r));
-/** Bate ponto quem tem um dos cargos escolhidos. Sem cargos escolhidos: quem tem o set APROVADO no Pedir Set. */
+/** Bate ponto quem tem um dos cargos escolhidos. Sem cargos escolhidos: quem tem o set APROVADO no Funcional. */
 export const podeBater = (userId: string, roles: string[]) => {
   const cargos = pontoStore.config().cargosBater;
   return cargos.length ? tem(cargos, roles) : Boolean(setStore.atual(userId));
@@ -710,7 +710,7 @@ export const MENSAGEM_ERRO: Record<string, string> = {
   get sem_permissao_ponto() {
     return pontoStore.config().cargosBater.length
       ? "Seu cargo não está liberado para bater ponto. Fale com a administração."
-      : "Só quem tem o set aprovado bate ponto. Peça o seu no painel **Pedir Set**.";
+      : "Só quem tem o set aprovado bate ponto. Peça a sua no painel **Funcional**.";
   },
   sem_permissao_aprovar: "Somente os aprovadores (cargos ou pessoas escolhidas) podem decidir as horas.",
   sem_permissao_gestao: "Somente a gestão do ponto pode usar este comando.",

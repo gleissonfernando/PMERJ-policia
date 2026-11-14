@@ -61,10 +61,10 @@ import { atualizarMensagensAntigas } from "./branding/mensagensAntigas.js";
 import { handlePerfilInteraction, registrarComandoPerfil } from "./perfil/discord.js";
 import { handleCursoInteraction, limparPainelAntigo, registrarComandoCurso, registrarComandoRemover, sincronizarTurmasAtivas } from "./curso/discord.js";
 import { sincronizarEmojiLogo } from "./branding/emoji.js";
-import { atualizarPainelPublicado, handleSetInteraction } from "./set/discord.js";
-import { aoMembroSair, limparCanaisEncerrados } from "./set/service.js";
-import { setRoutes } from "./set/routes.js";
-import { onPatentesMudaram } from "./set/store.js";
+import { atualizarPainelPublicado, handleSetInteraction } from "./funcional/discord.js";
+import { aoMembroSair, limparCanaisEncerrados } from "./funcional/service.js";
+import { funcionalRoutes } from "./funcional/routes.js";
+import { onPatentesMudaram } from "./funcional/store.js";
 import { rateLimit } from "./security/rate-limit.js";
 
 const app = new Hono();
@@ -118,7 +118,7 @@ app.use("/api/:modulo/*", (c, next) => noModulo(c.req.param("modulo"), next));
 
 app.get("/api/health", (c) => c.json({ ok: true }));
 app.route("/api/auth", authRoutes);
-app.route("/api/set", setRoutes);
+app.route("/api/funcional", funcionalRoutes);
 app.route("/api/entrada-saida", entradaSaidaRoutes);
 app.route("/api/curso", cursoRoutes);
 app.route("/api/branding", brandingRoutes);
@@ -222,7 +222,7 @@ iniciarRotinaInatividade();
 // Sistema de Horas: alerta "apto para promoção" quando bate as horas; promovido → alerta atualizado.
 onCargosAlterados(async (userId) => void (userId === "*" ? verificarTodasHoras() : verificarHoras(userId)));
 iniciarRotinaHoras();
-// Pedir Set = fonte única das patentes: mudou lá → hierarquia redesenha e o Sistema de Horas reconfere.
+// Funcional = fonte única das patentes: mudou lá → hierarquia redesenha e o Sistema de Horas reconfere.
 onPatentesMudaram(() => {
   atualizarHierarquia();
   void verificarTodasHoras();
@@ -291,7 +291,7 @@ async function atualizarTodosPaineis(forcarMensagens = false): Promise<Relatorio
       relatorio.length = 0;
       await sincronizarEmojiLogo().catch((err: unknown) => console.warn("[branding] emoji da logo:", err));
       const tarefas: Array<[string, () => unknown]> = [
-        ["Pedir Set", atualizarPainelPublicado],
+        ["Funcional", atualizarPainelPublicado],
         ["Anúncio", atualizarPainelAnuncio],
         ["Assunção de Serviço", atualizarPaineisAssuncao],
         ["Assunção Inteligência", atualizarPainelInteligencia],

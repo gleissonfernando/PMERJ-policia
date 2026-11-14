@@ -5,10 +5,10 @@ import { EmptyState } from '@/components/EmptyState'
 import { Alert } from '@/components/ui'
 import { avatarUrl } from '@/lib/api'
 import { fmtDataHora, fmtRelativo } from '@/lib/format'
-import { erroSet, type SetApi, type SetEstado, type SetRegistro } from '@/lib/set'
+import { erroFuncional, type FuncionalApi, type SetEstado, type SetRegistro } from '@/lib/funcional'
 
 /** Fila de pedidos aguardando aprovação (mais antigos primeiro). */
-export function Aprovacoes({ data, set, myId }: { data: SetEstado; set: SetApi; myId: string }) {
+export function Aprovacoes({ data, set, myId }: { data: SetEstado; set: FuncionalApi; myId: string }) {
   const expulsar = data.config.expulsarAoReprovar
   return (
     <Card>
@@ -18,7 +18,7 @@ export function Aprovacoes({ data, set, myId }: { data: SetEstado; set: SetApi; 
         hint={
           data.config.modo === 'aprovacao'
             ? `Aprove ou reprove aqui ou no canal privado que o bot abre no Discord. Aprovado: cargos + apelido. Reprovado: DM com o motivo${expulsar ? ' e expulsão do servidor' : ''}.`
-            : 'O Pedir Set está no modo automático: novos pedidos são aplicados na hora.'
+            : 'O Funcional está no modo automático: novos pedidos são aplicados na hora.'
         }
       />
       {data.pendentes.length === 0 ? (
@@ -34,7 +34,7 @@ export function Aprovacoes({ data, set, myId }: { data: SetEstado; set: SetApi; 
   )
 }
 
-function Pedido({ r, set, proprio, expulsar }: { r: SetRegistro; set: SetApi; proprio: boolean; expulsar: boolean }) {
+function Pedido({ r, set, proprio, expulsar }: { r: SetRegistro; set: FuncionalApi; proprio: boolean; expulsar: boolean }) {
   const [reprovando, setReprovando] = useState(false)
   const [motivo, setMotivo] = useState('')
   const [busy, setBusy] = useState<'aprovar' | 'reprovar' | null>(null)
@@ -48,7 +48,7 @@ function Pedido({ r, set, proprio, expulsar }: { r: SetRegistro; set: SetApi; pr
       if (d === 'aprovar') await set.aprovar(r.id)
       else await set.reprovar(r.id, motivo.trim())
     } catch (err) {
-      setErro(erroSet(err))
+      setErro(erroFuncional(err))
       setBusy(null)
     }
   }

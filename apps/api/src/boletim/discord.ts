@@ -1,7 +1,7 @@
 import { deleteMessage, postMessage, sendDM } from "../discord/bot.js";
 import type { RawMensagem } from "../discord/gateway.js";
 import { env } from "../env.js";
-import { brasao } from "../set/brasao.js";
+import { brasao } from "../funcional/brasao.js";
 import { explicacao, lerMensagem, painelBoletim } from "./mensagem.js";
 import { boletimStore, numeroBoletim } from "./store.js";
 

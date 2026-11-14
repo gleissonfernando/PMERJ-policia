@@ -6,8 +6,8 @@ import { membrosDoServidor } from "../discord/gateway.js";
 import { pontoStore } from "../ponto/store.js";
 import { patenteAtual, patentePelaSigla } from "../promocao/service.js";
 import { historicoPatente } from "../promocao/store.js";
-import { setStore } from "../set/store.js";
-import type { Patente } from "../set/types.js";
+import { setStore } from "../funcional/store.js";
+import type { Patente } from "../funcional/types.js";
 import { horasStore, type Alerta, type PatenteResumo, type RegraHoras } from "./store.js";
 
 /**

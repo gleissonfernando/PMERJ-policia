@@ -1,6 +1,6 @@
 import { editInteractionReply, FLAG_COMPONENTS_V2, FLAG_EPHEMERAL, getMember, interactionCallback, upsertGuildCommand, type MessageBody } from "../discord/bot.js";
 import type { RawInteraction } from "../discord/gateway.js";
-import { setStore } from "../set/store.js";
+import { setStore } from "../funcional/store.js";
 import { MENSAGEM_ERRO, podePromover, podeRebaixar, prever, promover, type Quem } from "./service.js";
 
 /**

@@ -13,7 +13,7 @@ import {
 import type { RawInteraction } from "../discord/gateway.js";
 import { env } from "../env.js";
 import { baixarImagemDiscord } from "../lib/imagemDiscord.js";
-import { brasao } from "../set/brasao.js";
+import { brasao } from "../funcional/brasao.js";
 import { C, formulario, lerLinks, LINK_TEXTO_MAX, OBJETO_MAX, painelMensagem, PREFIXO, resultadoMensagem, tituloIntel, type Preenchido } from "./mensagem.js";
 import { inteligenciaStore, MAX_FOTOS, MAX_LINKS } from "./store.js";
 import type { InteligenciaConfig, PolicialRegistro } from "./types.js";

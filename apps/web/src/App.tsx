@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 import { Background } from '@/components/Background'
 import { PainelLayout } from '@/components/PainelLayout'
 import { Footer } from '@/components/ui'
@@ -8,7 +8,7 @@ import { Entrar } from '@/pages/Entrar'
 import { Gateway } from '@/pages/Gateway'
 import { NotFound } from '@/pages/NotFound'
 import { Painel } from '@/pages/Painel'
-import { PedirSet } from '@/pages/PedirSet'
+import { Funcional } from '@/pages/Funcional'
 import { Aparencia } from '@/pages/Aparencia'
 import { Anuncio } from '@/pages/Anuncio'
 import { Assuncao } from '@/pages/Assuncao'
@@ -41,7 +41,8 @@ export default function App() {
           <Route path="/acesso" element={<Gateway />} />
           <Route path="/painel" element={<PainelLayout />}>
             <Route index element={<Painel />} />
-            <Route path="set" element={<PedirSet />} />
+            <Route path="funcional" element={<Funcional />} />
+            <Route path="set" element={<Navigate to="/painel/funcional" replace />} />
             <Route path="promocoes" element={<Promocao />} />
             <Route path="adicionar-cargo" element={<AdicionarCargo />} />
             <Route path="corregedoria" element={<Corregedoria />} />

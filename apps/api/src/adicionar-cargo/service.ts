@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { emojiLogo } from "../branding/emoji.js";
 import { addRole, avatarDoMembro, botAtivo, FLAG_COMPONENTS_V2, getMember, posicaoDoBot, postMessage, rolesDetalhados, type CargoDetalhado, type MembroDiscord } from "../discord/bot.js";
 import { env } from "../env.js";
-import { setStore } from "../set/store.js";
+import { setStore } from "../funcional/store.js";
 import { adicionarCargoStore, type CargoDado, type Quem, type RegistroCargo } from "./store.js";
 
 /**

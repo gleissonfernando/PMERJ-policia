@@ -1,6 +1,6 @@
 /**
  * Monta o apelido a partir do modelo.
- * ATENÇÃO: cópia de apps/api/src/set/apelido.ts (quem valida de verdade é a API).
+ * ATENÇÃO: cópia de apps/api/src/funcional/apelido.ts (quem valida de verdade é a API).
  * Aqui serve só para a prévia ao vivo. Alterou lá, altere aqui.
  */
 export const APELIDO_MAX = 32 // limite do Discord

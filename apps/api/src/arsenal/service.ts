@@ -1,6 +1,6 @@
 import { deleteMessage, editMessage, postMessage } from "../discord/bot.js";
 import { env } from "../env.js";
-import { brasao } from "../set/brasao.js";
+import { brasao } from "../funcional/brasao.js";
 import { mensagemMovimento, painelPublico } from "./mensagens.js";
 import { arsenalStore, chaveItem, LIMITES, normalizarSerie, type Item, type Movimento, type Pessoa } from "./store.js";
 

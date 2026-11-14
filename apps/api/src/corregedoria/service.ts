@@ -16,8 +16,8 @@ import {
   type MessageBody,
 } from "../discord/bot.js";
 import { env } from "../env.js";
-import { brasao } from "../set/brasao.js";
-import { setStore } from "../set/store.js";
+import { brasao } from "../funcional/brasao.js";
+import { setStore } from "../funcional/store.js";
 import { baixarAnexo, ehVideo } from "./arquivos.js";
 import { corregStore, type Anexo, type EventoTicket, type Ticket, type TipoTicket } from "./store.js";
 

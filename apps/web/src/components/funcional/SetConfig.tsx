@@ -10,7 +10,7 @@ import { SaveBar } from '@/components/SaveBar'
 import { Alert, Badge } from '@/components/ui'
 import { montarApelido } from '@/lib/apelido'
 import { cn } from '@/lib/cn'
-import { erroSet, LIMITE_LISTA, type SetApi, type SetConfigInput, type SetEstado } from '@/lib/set'
+import { erroFuncional, LIMITE_LISTA, type FuncionalApi, type SetConfigInput, type SetEstado } from '@/lib/funcional'
 
 const TOKENS = [
   { token: '{prefixo}', label: 'Prefixo' },
@@ -28,7 +28,7 @@ function toInput(d: SetEstado): SetConfigInput {
   return structuredClone(rest)
 }
 
-export function SetConfig({ data, set }: { data: SetEstado; set: SetApi }) {
+export function SetConfig({ data, set }: { data: SetEstado; set: FuncionalApi }) {
   const original = useMemo(() => toInput(data), [data])
   const [draft, setDraft] = useState<SetConfigInput>(original)
   const [saving, setSaving] = useState(false)
@@ -55,7 +55,7 @@ export function SetConfig({ data, set }: { data: SetEstado; set: SetApi }) {
       await set.salvarConfig(draft)
       setSaved(true)
     } catch (err) {
-      setError(erroSet(err))
+      setError(erroFuncional(err))
     } finally {
       setSaving(false)
     }
@@ -69,7 +69,7 @@ export function SetConfig({ data, set }: { data: SetEstado; set: SetApi }) {
 
       {/* Campos */}
       <Card>
-        <CardHeader icon={<ListChecks className="size-4.5" />} title="Campos do pedido" hint="O que o policial informa ao pedir o set." />
+        <CardHeader icon={<ListChecks className="size-4.5" />} title="Campos do pedido" hint="O que o policial informa ao pedir a funcional." />
         <div className="divide-y divide-line px-6">
           <Switch checked onChange={() => {}} label="Patente, nome e ID" description="Formam o apelido. Sempre obrigatórios." locked={<Badge>Obrigatório</Badge>} />
           <Switch
@@ -197,7 +197,7 @@ export function SetConfig({ data, set }: { data: SetEstado; set: SetApi }) {
 
       {/* Log */}
       <Card>
-        <CardHeader icon={<ScrollText className="size-4.5" />} title="Registro no Discord" hint="Canal onde o bot avisa cada set aplicado. Opcional." />
+        <CardHeader icon={<ScrollText className="size-4.5" />} title="Registro no Discord" hint="Canal onde o bot avisa cada funcional aplicada. Opcional." />
         <div className="p-6">
           <Field label="Canal de log" htmlFor="cfg-log">
             <CanalSelect id="cfg-log" canais={data.canais} value={draft.logCanalId} onChange={(logCanalId) => patch({ logCanalId })} vazio="Sem registro" />
@@ -272,7 +272,7 @@ function AprovacaoConfig({ data, draft, patch }: { data: SetEstado; draft: SetCo
     <Card>
       <CardHeader icon={<ShieldCheck className="size-4.5" />} title="Aprovação e cargos" hint="Quem analisa os pedidos e o que o bot faz ao aprovar ou reprovar." />
       <div className="grid gap-7 p-6">
-        <div role="radiogroup" aria-label="Modo do Pedir Set" className="grid gap-3 sm:grid-cols-2">
+        <div role="radiogroup" aria-label="Modo do Funcional" className="grid gap-3 sm:grid-cols-2">
           {MODOS.map(({ id, icon: Icon, title, text }) => {
             const on = draft.modo === id
             return (
@@ -337,8 +337,8 @@ function AprovacaoConfig({ data, draft, patch }: { data: SetEstado; draft: SetCo
         {/* Cargos entregues */}
         <section className="grid gap-5 border-t border-line pt-6">
           <div className="grid gap-2">
-            <Rotulo contador={draft.cargosAoAprovar.length}>Cargos entregues no set</Rotulo>
-            <p className="-mt-1 text-xs text-muted">Todo set aprovado recebe estes cargos (ex.: “Policial Militar”), além do cargo da patente.</p>
+            <Rotulo contador={draft.cargosAoAprovar.length}>Cargos entregues na funcional</Rotulo>
+            <p className="-mt-1 text-xs text-muted">Toda funcional aprovada recebe estes cargos (ex.: “Policial Militar”), além do cargo da patente.</p>
             <CargoPicker id="cfg-cargos-set" cargos={data.cargos} selecionados={draft.cargosAoAprovar} onChange={(cargosAoAprovar) => patch({ cargosAoAprovar })} max={10} />
           </div>
 
@@ -406,9 +406,9 @@ function AprovacaoConfig({ data, draft, patch }: { data: SetEstado; draft: SetCo
   )
 }
 
-/* ---------- Painel "Pedir Set" no Discord ---------- */
+/* ---------- Painel "Funcional" no Discord ---------- */
 
-function PainelDiscord({ data, set }: { data: SetEstado; set: SetApi }) {
+function PainelDiscord({ data, set }: { data: SetEstado; set: FuncionalApi }) {
   const [canalId, setCanalId] = useState<string | null>(data.config.painel?.canalId ?? null)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -425,7 +425,7 @@ function PainelDiscord({ data, set }: { data: SetEstado; set: SetApi }) {
       await set.publicarPainel(canalId)
       setOk(true)
     } catch (err) {
-      setError(erroSet(err))
+      setError(erroFuncional(err))
     } finally {
       setSending(false)
     }
@@ -436,7 +436,7 @@ function PainelDiscord({ data, set }: { data: SetEstado; set: SetApi }) {
       <CardHeader
         icon={<MessageSquareShare className="size-4.5" />}
         title="Painel no Discord"
-        hint="Publica uma mensagem com o botão “Pedir set”. Quem clica preenche um formulário e recebe o apelido na hora."
+        hint="Publica uma mensagem com o botão “Pedir funcional”. Quem clica preenche um formulário e recebe o apelido na hora."
       />
       <div className="grid gap-4 p-6">
         <BotStatus botAtivo={data.botAtivo} gateway={data.gateway} />

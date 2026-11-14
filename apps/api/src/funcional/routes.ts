@@ -114,33 +114,34 @@ async function estado(session: Session) {
 
 /* ---------- Rotas ---------- */
 
-export const setRoutes = new Hono<PainelEnv>();
-const writeLimiter = rateLimit({ name: "set", limit: 30, windowMs: 60_000 });
+export const funcionalRoutes = new Hono<PainelEnv>();
+const writeLimiter = rateLimit({ name: "funcional", limit: 30, windowMs: 60_000 });
 
-setRoutes.use("*", requirePainel);
+funcionalRoutes.use("*", requirePainel);
 
-setRoutes.get("/", async (c) => {
+funcionalRoutes.get("/", async (c) => {
   const session = c.get("session");
   const inicio = Date.now();
   try {
-    const corpo = JSON.stringify(await estado(session));
-    console.info(`[set] painel discord:${session.user.id} ok ${Date.now() - inicio}ms ${corpo.length}B`);
-    return c.body(corpo, 200, { "Content-Type": "application/json; charset=UTF-8" });
+    const dados = await estado(session);
+    const ms = Date.now() - inicio;
+    if (ms > 3_000) console.warn(`[funcional] painel lento para discord:${session.user.id}: ${ms}ms`);
+    return c.json(dados);
   } catch (err) {
-    console.error(`[set] painel discord:${session.user.id} FALHOU ${Date.now() - inicio}ms`, err);
+    console.error(`[funcional] falha ao carregar o painel de discord:${session.user.id}`, err);
     throw err;
   }
 });
 
-/** Pedir set (aplica na hora no modo automático; vira pedido no modo aprovação). */
-setRoutes.post("/", writeLimiter, async (c) => {
+/** Pedir a funcional (aplica na hora no modo automático; vira pedido no modo aprovação). */
+funcionalRoutes.post("/", writeLimiter, async (c) => {
   const session = c.get("session");
   const r = await solicitarSet(session.user, await c.req.json().catch(() => null), "painel");
   if (!r.ok) return c.json({ error: r.erro }, 422);
   return c.json(await estado(session), 201);
 });
 
-setRoutes.post("/cancelar", writeLimiter, async (c) => {
+funcionalRoutes.post("/cancelar", writeLimiter, async (c) => {
   const session = c.get("session");
   const r = await cancelarPedido(session.user.id);
   if (!r.ok) return c.json({ error: r.erro }, 409);
@@ -149,7 +150,7 @@ setRoutes.post("/cancelar", writeLimiter, async (c) => {
 
 const decisaoBody = z.object({ motivo: z.string().max(400).nullish() });
 
-setRoutes.post("/:id/:decisao{aprovar|reprovar}", writeLimiter, async (c) => {
+funcionalRoutes.post("/:id/:decisao{aprovar|reprovar}", writeLimiter, async (c) => {
   const session = c.get("session");
   const id = z.uuid().safeParse(c.req.param("id"));
   if (!id.success) return c.json({ error: "nao_encontrado" }, 404);
@@ -164,7 +165,7 @@ setRoutes.post("/:id/:decisao{aprovar|reprovar}", writeLimiter, async (c) => {
   return c.json(await estado(session));
 });
 
-setRoutes.put("/config", writeLimiter, requireAdmin, async (c) => {
+funcionalRoutes.put("/config", writeLimiter, requireAdmin, async (c) => {
   const session = c.get("session");
   const parsed = configBody.safeParse(await c.req.json().catch(() => null));
   if (!parsed.success) return c.json({ error: issueCode(parsed.error) }, 422);
@@ -173,12 +174,12 @@ setRoutes.put("/config", writeLimiter, requireAdmin, async (c) => {
   const config: SetConfig = { ...parsed.data, painel: atual.painel, atualizadoEm: Date.now(), atualizadoPor: session.user.id };
   await setStore.saveConfig(config);
   void atualizarPainelPublicado();
-  console.info(`[set] configuração alterada por discord:${session.user.id}`);
+  console.info(`[funcional] configuração alterada por discord:${session.user.id}`);
   return c.json(await estado(session));
 });
 
-/** Publica (ou atualiza) a mensagem "Pedir Set" com botão num canal do Discord. */
-setRoutes.post("/painel", writeLimiter, requireAdmin, async (c) => {
+/** Publica (ou atualiza) a mensagem "Funcional" com botão num canal do Discord. */
+funcionalRoutes.post("/painel", writeLimiter, requireAdmin, async (c) => {
   const session = c.get("session");
   const parsed = z.object({ canalId: snowflake }).safeParse(await c.req.json().catch(() => null));
   if (!parsed.success) return c.json({ error: "canal_invalido" }, 422);
@@ -187,6 +188,6 @@ setRoutes.post("/painel", writeLimiter, requireAdmin, async (c) => {
   const painel = await publicarPainel(parsed.data.canalId);
   if (!painel) return c.json({ error: "falha_publicar" }, 502);
   await setStore.saveConfig({ ...setStore.config(), painel });
-  console.info(`[set] painel publicado no canal ${painel.canalId} por discord:${session.user.id}`);
+  console.info(`[funcional] painel publicado no canal ${painel.canalId} por discord:${session.user.id}`);
   return c.json(await estado(session));
 });

@@ -112,11 +112,11 @@ export function Configuracoes({ me, data, promocao }: { me: Me; data: PromocaoEs
       <Card>
         <CardHeader
           icon={<Medal className="size-4.5" />}
-          title="Patentes e cargos · sincronizado com o Pedir Set"
+          title="Patentes e cargos · sincronizado com o Funcional"
           hint="Ordem = hierarquia (de baixo para cima). Na promoção, o bot tira o cargo da patente antiga, dá o da nova e troca a sigla no apelido."
           action={
-            <Link to="/painel/set?aba=config" className="inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-line px-3 text-xs font-bold text-muted transition hover:border-line-strong hover:text-ink">
-              Editar no Pedir Set <ExternalLink className="size-3.5" />
+            <Link to="/painel/funcional?aba=config" className="inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-line px-3 text-xs font-bold text-muted transition hover:border-line-strong hover:text-ink">
+              Editar no Funcional <ExternalLink className="size-3.5" />
             </Link>
           }
         />
@@ -145,7 +145,7 @@ export function Configuracoes({ me, data, promocao }: { me: Me; data: PromocaoEs
           <Info className="mt-0.5 size-3.5 shrink-0" />
           <span>
             {semCargo > 0 && <span className="font-semibold text-[#f59e0b]">{semCargo} sem cargo. </span>}
-            Patentes, siglas, ordem e cargos se configuram <span className="font-semibold text-ink">só no Pedir Set</span> e valem para Promoções, Rebaixamento, Hierarquia, Sistema de Horas e Cursos. O cargo do bot precisa ficar{' '}
+            Patentes, siglas, ordem e cargos se configuram <span className="font-semibold text-ink">só no Funcional</span> e valem para Promoções, Rebaixamento, Hierarquia, Sistema de Horas e Cursos. O cargo do bot precisa ficar{' '}
             <span className="font-semibold text-ink">acima</span> de todos estes cargos. Formato do apelido: <span className="font-mono text-ink">{data.formato}</span>.
           </span>
         </p>

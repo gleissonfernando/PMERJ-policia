@@ -4,7 +4,7 @@ import { cursoStore } from "../curso/store.js";
 import type { Participante } from "../curso/types.js";
 import { FLAG_COMPONENTS_V2, interactionCallback, upsertGuildCommand, type MessageBody } from "../discord/bot.js";
 import type { RawInteraction } from "../discord/gateway.js";
-import { setStore } from "../set/store.js";
+import { setStore } from "../funcional/store.js";
 import { nivelAtual } from "../disciplina/service.js";
 import { disciplinaStore } from "../disciplina/store.js";
 import { patenteAtual } from "../promocao/service.js";

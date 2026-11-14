@@ -21,7 +21,7 @@ import { setStore } from "./store.js";
 import type { OrigemSet, SetRegistro } from "./types.js";
 
 /**
- * Regra única do "Pedir Set", usada pelo site (rotas) e pelo Discord (gateway).
+ * Regra única do "Funcional", usada pelo site (rotas) e pelo Discord (gateway).
  *   modo automático → aplica na hora (apelido + cargos)
  *   modo aprovação  → o bot abre um canal temporário visível SÓ para os cargos aprovadores;
  *                     aprovado = cargos + apelido · reprovado = DM com o motivo + expulsão.
@@ -103,7 +103,7 @@ function validar(input: unknown): { ok: true; dados: Dados } | { ok: false; erro
   return { ok: true, dados: { nome: body.nome, gameId: body.gameId, patente: { ...patente }, orgao: orgao ? { ...orgao } : null, apelido } };
 }
 
-const motivoAuditoria = (r: SetRegistro) => `Pedir Set ${r.decididoPor ? `por ${r.decididoPor.username}` : `via ${r.origem}`} (${r.userId})`;
+const motivoAuditoria = (r: SetRegistro) => `Funcional ${r.decididoPor ? `por ${r.decididoPor.username}` : `via ${r.origem}`} (${r.userId})`;
 
 async function aplicarApelido(r: SetRegistro): Promise<void> {
   if (!setStore.config().alterarApelido || !botAtivo) {
@@ -132,9 +132,9 @@ function logDecisao(r: SetRegistro) {
   const cfg = setStore.config();
   const aprovado = r.status === "aprovado";
   void sendLog(cfg.logCanalId, {
-    title: aprovado ? "🪪 Set aprovado" : "🪪 Set reprovado",
+    title: aprovado ? "🪪 Funcional aprovada" : "🪪 Funcional reprovada",
     color: aprovado && r.statusApelido !== "falhou" ? 0x22c55e : 0xe10600,
-    footer: "PMERJ · Pedir Set",
+    footer: "PMERJ · Funcional",
     fields: [
       { name: "Policial", value: `<@${r.userId}> (@${r.username})`, inline: true },
       { name: "Apelido", value: r.apelido, inline: true },
@@ -162,7 +162,7 @@ function apagarCanal(r: SetRegistro, emMs = 0) {
   const canal = r.mensagem?.canalId;
   if (!canal) return;
   setTimeout(() => {
-    void deleteChannel(canal, `Pedido de set de ${r.username} encerrado`).then(async (ok) => {
+    void deleteChannel(canal, `Pedido de funcional de ${r.username} encerrado`).then(async (ok) => {
       if (ok && r.mensagem?.canalId === canal) {
         r.mensagem = null;
         await setStore.update();
@@ -186,13 +186,13 @@ async function abrirCanalDoPedido(r: SetRegistro): Promise<void> {
   const cfg = setStore.config();
   const canalId = await createPrivateChannel({
     nome: nomeCanal(r.username),
-    topico: `Pedido de set de @${r.username} (${r.userId}). Some depois da análise.`,
+    topico: `Pedido de funcional de @${r.username} (${r.userId}). Some depois da análise.`,
     categoriaId: cfg.aprovacaoCategoriaId,
     cargos: cfg.cargosAprovadores,
-    motivo: `Pedido de set de ${r.username}`,
+    motivo: `Pedido de funcional de ${r.username}`,
   });
   if (!canalId) {
-    console.warn(`[set] não foi possível abrir o canal do pedido de discord:${r.userId}; ele segue na aba Aprovações do site.`);
+    console.warn(`[funcional] não foi possível abrir o canal do pedido de discord:${r.userId}; ele segue na aba Aprovações do site.`);
     return;
   }
   const msg = await postMessage(canalId, mensagemPedido(r, opcoesMensagem()), brasao());
@@ -231,7 +231,7 @@ export async function solicitarSet(quem: Solicitante, input: unknown, origem: Or
     await aplicarApelido(r);
     await aplicarCargos(r);
     await setStore.add(r);
-    console.info(`[set] discord:${quem.id} → "${r.apelido}" (${origem}, automático, apelido ${r.statusApelido}, cargos ${r.statusCargos})`);
+    console.info(`[funcional] discord:${quem.id} → "${r.apelido}" (${origem}, automático, apelido ${r.statusApelido}, cargos ${r.statusCargos})`);
     logDecisao(r);
     return { ok: true, registro: r };
   }
@@ -243,14 +243,14 @@ export async function solicitarSet(quem: Solicitante, input: unknown, origem: Or
     if (!existente.mensagem) await abrirCanalDoPedido(existente);
     else await sincronizarMensagem(existente);
     await setStore.update();
-    console.info(`[set] pedido atualizado discord:${quem.id} → "${existente.apelido}"`);
+    console.info(`[funcional] pedido atualizado discord:${quem.id} → "${existente.apelido}"`);
     return { ok: true, registro: existente };
   }
 
   const r = novo("pendente");
   await abrirCanalDoPedido(r);
   await setStore.add(r);
-  console.info(`[set] novo pedido discord:${quem.id} → "${r.apelido}" (${origem})`);
+  console.info(`[funcional] novo pedido discord:${quem.id} → "${r.apelido}" (${origem})`);
   return { ok: true, registro: r };
 }
 
@@ -288,7 +288,7 @@ export async function decidirSet(id: string, a: Aprovador, decisao: "aprovar" | 
     void sendDM(r.userId, dmResultado(r, servidor, false), brasao());
   } else if (cfg.expulsarAoReprovar && botAtivo) {
     await sendDM(r.userId, dmResultado(r, servidor, true), brasao());
-    r.statusExpulsao = (await kickMember(r.userId, `Set reprovado por ${a.username}${r.motivo ? `: ${r.motivo}` : ""}`.slice(0, 400)))
+    r.statusExpulsao = (await kickMember(r.userId, `Funcional reprovada por ${a.username}${r.motivo ? `: ${r.motivo}` : ""}`.slice(0, 400)))
       ? "feito"
       : "falhou";
   } else {
@@ -300,7 +300,7 @@ export async function decidirSet(id: string, a: Aprovador, decisao: "aprovar" | 
   await sincronizarMensagem(r, Date.now() + APAGAR_CANAL_EM_MS);
   apagarCanal(r, APAGAR_CANAL_EM_MS);
   logDecisao(r);
-  console.info(`[set] pedido ${r.status} discord:${r.userId} por discord:${a.id}${r.statusExpulsao === "feito" ? " (expulso)" : ""}`);
+  console.info(`[funcional] pedido ${r.status} discord:${r.userId} por discord:${a.id}${r.statusExpulsao === "feito" ? " (expulso)" : ""}`);
   return { ok: true, registro: r };
 }
 
@@ -321,7 +321,7 @@ export const cancelarPedido = (userId: string) => encerrarPendente(userId, "Canc
 /** Quem sai do servidor com pedido pendente: o pedido some junto com o canal. */
 export async function aoMembroSair(userId: string): Promise<void> {
   const r = await encerrarPendente(userId, "Saiu do servidor antes da análise.");
-  if (r.ok) console.info(`[set] pedido de discord:${userId} cancelado: saiu do servidor`);
+  if (r.ok) console.info(`[funcional] pedido de discord:${userId} cancelado: saiu do servidor`);
 }
 
 /** Na inicialização: apaga canais de pedidos já decididos que ficaram para trás (API reiniciada no meio). */
@@ -341,7 +341,7 @@ export const MENSAGEM_ERRO: Record<string, string> = {
   apelido_longo: "O apelido final passa de 32 caracteres, limite do Discord. Encurte o nome.",
   nao_encontrado: "Pedido não encontrado.",
   ja_decidido: "Este pedido já foi analisado.",
-  nao_aprovador: "Só os cargos aprovadores configurados no painel podem aprovar ou reprovar sets.",
+  nao_aprovador: "Só os cargos aprovadores configurados no painel podem aprovar ou reprovar funcionais.",
   proprio_pedido: "Você não pode aprovar ou reprovar o seu próprio pedido.",
   dados_invalidos: "Dados inválidos. Confira e tente de novo.",
 };

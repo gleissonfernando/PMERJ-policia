@@ -1,6 +1,6 @@
 import { addReaction, createTicketChannel, deleteChannel, deleteMessage, editMessage, guildUploadLimit, postMessage, type MessageBody } from "../discord/bot.js";
 import { env } from "../env.js";
-import { brasao } from "../set/brasao.js";
+import { brasao } from "../funcional/brasao.js";
 import { apagarMidias, arquivosMidia, coletarMidias, lotesMidia, MidiaError, type Upload } from "./media.js";
 import { faltando, mensagemMidia, mensagemRequerimento, modalPreencher, painelRascunho, painelRequerimento } from "./mensagens.js";
 import { doespStore, DRAFT_TTL_MS, LIMITES, numeroRequerimento, type Midia, type Pessoa, type Rascunho, type Requerimento, type StatusRequerimento } from "./store.js";

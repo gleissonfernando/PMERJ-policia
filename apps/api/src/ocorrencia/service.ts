@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { createTicketChannel, deleteChannel, deleteMessage, editMessage, guildUploadLimit, postMessage, type MessageBody } from "../discord/bot.js";
 import { apagarMidias, arquivosMidia, coletarMidias, lotesMidia, MidiaError, type Upload } from "../doesp/media.js";
 import { env } from "../env.js";
-import { brasao } from "../set/brasao.js";
+import { brasao } from "../funcional/brasao.js";
 import { mensagemOcorrencia, modalPreso, modalRelato, painelPublico, painelRascunho, relatoCompleto } from "./mensagens.js";
 import { LIMITES, numeroOcorrencia, ocorrenciaStore, RASCUNHO_TTL_MS, type Midia, type Ocorrencia, type Pessoa, type Rascunho } from "./store.js";
 

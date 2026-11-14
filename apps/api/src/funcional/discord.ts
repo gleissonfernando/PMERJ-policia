@@ -16,7 +16,7 @@ import { setStore } from "./store.js";
 import type { SetConfig, SetRegistro } from "./types.js";
 
 /**
- * "Pedir Set" dentro do Discord (Components V2):
+ * "Funcional" dentro do Discord (Components V2):
  *   mensagem fixa com botão  →  formulário (modal)  →  apelido aplicado (automático)
  *   ou pedido no canal de aprovação com botões Aprovar / Reprovar (modo aprovação).
  */
@@ -43,7 +43,7 @@ export function painelMensagem(cfg: SetConfig): MessageBody {
         accent_color: COR,
         components: [
           ...[cabecalho([
-            "## Pedir Set",
+            "## Funcional",
             cfg.modo === "aprovacao"
               ? "Solicite sua identificação na **Polícia Militar do Estado do Rio de Janeiro**. A equipe analisa o pedido e, aprovado, você recebe seus cargos e o apelido."
               : "Solicite sua identificação na **Polícia Militar do Estado do Rio de Janeiro**. O bot ajusta seu apelido na hora.",
@@ -60,7 +60,7 @@ export function painelMensagem(cfg: SetConfig): MessageBody {
           },
           {
             type: 1,
-            components: [{ type: 2, style: 1, label: "Pedir set", emoji: { name: "🪪" }, custom_id: CUSTOM_ABRIR }],
+            components: [{ type: 2, style: 1, label: "Pedir funcional", emoji: { name: "🪪" }, custom_id: CUSTOM_ABRIR }],
           },
           { type: 10, content: "-# PMERJ · Polícia Militar do Estado do Rio de Janeiro" },
         ],
@@ -107,7 +107,7 @@ function modal(cfg: SetConfig, ultimo: SetRegistro | undefined): MessageBody {
     ultimo?.status === "pendente"
       ? [`Você já tem um pedido **aguardando aprovação**: **${ultimo.apelido}**.`, "Enviar de novo atualiza esse mesmo pedido."]
       : ultimo
-        ? [`Seu set atual é **${ultimo.apelido}**.`, `Altere o que precisar e envie — o apelido muda ${quando}.`]
+        ? [`Sua funcional atual é **${ultimo.apelido}**.`, `Altere o que precisar e envie — o apelido muda ${quando}.`]
         : [`Preencha seus dados e envie — o apelido muda ${quando}.`, `Vai ficar assim: **${exemplo(cfg)}**`];
 
   const texto = (custom_id: string, opts: Record<string, unknown>, valor?: string) => ({
@@ -123,10 +123,10 @@ function modal(cfg: SetConfig, ultimo: SetRegistro | undefined): MessageBody {
     type: 9,
     data: {
       custom_id: CUSTOM_ENVIAR,
-      title: ultimo ? "🪪 Atualizar Set" : "🪪 Pedir Set",
+      title: ultimo ? "🪪 Atualizar funcional" : "🪪 Pedir funcional",
       // Limite do Discord: no máximo 5 componentes no modal (texto + até 4 campos) — o rodapé vai junto da abertura.
       components: [
-        { type: 10, content: [...intro, "-# Para corrigir depois, é só clicar em **Pedir set** de novo."].join("\n") },
+        { type: 10, content: [...intro, "-# Para corrigir depois, é só clicar em **Pedir funcional** de novo."].join("\n") },
         {
           type: 18,
           label: "Patente",
@@ -210,14 +210,14 @@ function resultado(r: ResultadoPedido): { v2: MessageBody; texto: string } {
           "-# Você recebe uma mensagem direta quando a equipe analisar. Pedir de novo atualiza este mesmo pedido.",
         ]
       : statusApelido === "aplicado"
-        ? ["### ✅ Set aplicado", `Seu apelido agora é **${apelido}**.`]
+        ? ["### ✅ Funcional aplicada", `Seu apelido agora é **${apelido}**.`]
         : statusApelido === "falhou"
           ? [
-              "### ⚠️ Set registrado, mas o apelido não mudou",
+              "### ⚠️ Funcional registrada, mas o apelido não mudou",
               `Apelido previsto: **${apelido}**`,
               "-# O Discord recusou a troca (cargo do bot abaixo do seu, ou você é o dono do servidor). Avise a administração.",
             ]
-          : ["### ✅ Set registrado", `Apelido: **${apelido}**`, "-# A troca automática de apelido está desligada no painel."];
+          : ["### ✅ Funcional registrada", `Apelido: **${apelido}**`, "-# A troca automática de apelido está desligada no painel."];
   const cor = status === "pendente" ? 0xf59e0b : statusApelido === "falhou" ? 0xf59e0b : 0x22c55e;
   return { v2: respostaV2(cor, linhas), texto: linhas.join("\n") };
 }
@@ -243,7 +243,7 @@ function modalMotivo(r: SetRegistro): MessageBody {
     type: 9,
     data: {
       custom_id: `${CUSTOM_MOTIVO}${r.id}`,
-      title: setStore.config().expulsarAoReprovar ? "Reprovar e expulsar" : "Reprovar set",
+      title: setStore.config().expulsarAoReprovar ? "Reprovar e expulsar" : "Reprovar funcional",
       components: [
         {
           type: 10,

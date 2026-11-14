@@ -291,7 +291,7 @@ function Publicar({ data, hierarquia, dirty, aviso }: { data: HierarquiaEstado; 
 
 function Origem({ valor, onChange }: { valor: HierarquiaInput['origem']; onChange: (v: HierarquiaInput['origem']) => void }) {
   const opcoes: Array<{ id: HierarquiaInput['origem']; titulo: string; texto: string; icon: ReactNode }> = [
-    { id: 'patentes', titulo: 'Puxar do Pedir Set', texto: 'As patentes e seus cargos, na ordem configurada no Pedir Set. Mudou lá, muda aqui sozinho.', icon: <Link2 className="size-4" /> },
+    { id: 'patentes', titulo: 'Puxar do Funcional', texto: 'As patentes e seus cargos, na ordem configurada no Funcional. Mudou lá, muda aqui sozinho.', icon: <Link2 className="size-4" /> },
     { id: 'manual', titulo: 'Montar à mão', texto: 'Você escolhe cada cargo e a ordem dos níveis aqui.', icon: <Layers className="size-4" /> },
   ]
   return (
@@ -322,7 +322,7 @@ function Origem({ valor, onChange }: { valor: HierarquiaInput['origem']; onChang
   )
 }
 
-/** Patentes vindas do Pedir Set (só leitura, menos o emoji). */
+/** Patentes vindas do Funcional (só leitura, menos o emoji). */
 function PatentesSincronizadas({ data, emojis, extras, onEmoji }: { data: HierarquiaEstado; emojis: Record<string, string>; extras: Nivel[]; onEmoji: (patenteId: string, emoji: string) => void }) {
   const cargos = useMemo(() => new Map(data.cargos.map((c) => [c.id, c])), [data.cargos])
   const contagem = useMemo(() => new Map((data.arvore ?? []).map((n) => [n.cargoId, n.membros.length])), [data.arvore])
@@ -333,11 +333,11 @@ function PatentesSincronizadas({ data, emojis, extras, onEmoji }: { data: Hierar
     <Card>
       <CardHeader
         icon={<Link2 className="size-4.5" />}
-        title={`Patentes do Pedir Set · ${noPainel} no painel`}
-        hint="Da mais alta para a mais baixa. Nome, sigla, ordem e cargo se editam no Pedir Set; aqui só o emoji."
+        title={`Patentes do Funcional · ${noPainel} no painel`}
+        hint="Da mais alta para a mais baixa. Nome, sigla, ordem e cargo se editam no Funcional; aqui só o emoji."
         action={
-          <Link to="/painel/set?aba=config" className="inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-line px-3 text-xs font-bold text-muted transition hover:border-line-strong hover:text-ink">
-            Editar no Pedir Set <ExternalLink className="size-3.5" />
+          <Link to="/painel/funcional?aba=config" className="inline-flex h-8 items-center gap-1.5 rounded-[9px] border border-line px-3 text-xs font-bold text-muted transition hover:border-line-strong hover:text-ink">
+            Editar no Funcional <ExternalLink className="size-3.5" />
           </Link>
         }
       />
@@ -365,7 +365,7 @@ function PatentesSincronizadas({ data, emojis, extras, onEmoji }: { data: Hierar
                     <span className="size-2 shrink-0 rounded-full" style={{ background: corCargo(cargo.cor) }} /> @{cargo.nome}
                   </span>
                 ) : (
-                  <span className="text-xs font-semibold text-[#f59e0b]">{p.cargoId ? 'Cargo apagado no Discord' : 'Sem cargo no Pedir Set: fica fora do painel'}</span>
+                  <span className="text-xs font-semibold text-[#f59e0b]">{p.cargoId ? 'Cargo apagado no Discord' : 'Sem cargo no Funcional: fica fora do painel'}</span>
                 )}
               </div>
               <span className="text-right text-xs text-muted tabular-nums">{nosExtras ? 'já está nos extras' : p.cargoId && data.arvore ? `${contagem.get(p.cargoId) ?? 0} membro(s)` : ''}</span>

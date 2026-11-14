@@ -26,7 +26,7 @@ const NAV: Array<{ section: string; items: NavItem[] }> = [
   {
     section: 'Efetivo',
     items: [
-      { to: '/painel/set', label: 'Pedir Set', icon: IdCard, modulo: 'set' },
+      { to: '/painel/funcional', label: 'Funcional', icon: IdCard, modulo: 'funcional' },
       { to: '/painel/ponto', label: 'Bate-ponto', icon: Timer, modulo: 'ponto' },
       { to: '/painel/horas', label: 'Sistema de Horas', icon: Hourglass, modulo: 'horas' },
       { to: '/painel/hierarquia', label: 'Hierarquia', icon: Network, modulo: 'hierarquia' },

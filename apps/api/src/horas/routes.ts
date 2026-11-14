@@ -8,7 +8,7 @@ import { gatewayStatus, membrosDoServidor } from "../discord/gateway.js";
 import { env } from "../env.js";
 import { podeAprovar, podeGerir } from "../ponto/service.js";
 import { rateLimit } from "../security/rate-limit.js";
-import { setStore } from "../set/store.js";
+import { setStore } from "../funcional/store.js";
 import { progresso, verificarTodos } from "./service.js";
 import { horasStore } from "./store.js";
 

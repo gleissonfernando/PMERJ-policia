@@ -3,7 +3,7 @@ import { Card, CardHeader, Pill } from '@/components/form'
 import { EmptyState } from '@/components/EmptyState'
 import { avatarUrl } from '@/lib/api'
 import { fmtDataHora } from '@/lib/format'
-import type { SetEstado, SetRegistro } from '@/lib/set'
+import type { SetEstado, SetRegistro } from '@/lib/funcional'
 
 const PILL = {
   pendente: { label: 'Aguardando', cls: 'border-[#f59e0b]/40 bg-[#f59e0b]/10 text-[#f59e0b]' },
@@ -16,13 +16,13 @@ const PILL = {
 
 const pill = (r: SetRegistro) => PILL[r.status === 'aprovado' ? r.statusApelido : r.status]
 
-/** Últimos sets aplicados (site e Discord). */
+/** Últimas funcionais aplicadas (site e Discord). */
 export function Recentes({ data, myId }: { data: SetEstado; myId: string }) {
   return (
     <Card>
-      <CardHeader icon={<History className="size-4.5" />} title="Sets recentes" hint="Os últimos 60 pedidos, pelo site ou pelo Discord, com quem decidiu." />
+      <CardHeader icon={<History className="size-4.5" />} title="Funcionais recentes" hint="Os últimos 60 pedidos, pelo site ou pelo Discord, com quem decidiu." />
       {data.recentes.length === 0 ? (
-        <EmptyState icon={History}>Nenhum set pedido ainda.</EmptyState>
+        <EmptyState icon={History}>Nenhuma funcional pedida ainda.</EmptyState>
       ) : (
         <ul className="divide-y divide-line">
           {data.recentes.map((r) => {

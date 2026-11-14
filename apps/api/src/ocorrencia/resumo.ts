@@ -1,6 +1,6 @@
 import { emojiLogo } from "../branding/emoji.js";
 import { FLAG_COMPONENTS_V2, postMessage, type MessageBody } from "../discord/bot.js";
-import { brasao, cabecalho } from "../set/brasao.js";
+import { brasao, cabecalho } from "../funcional/brasao.js";
 import { caber, linhaPreso, md } from "./mensagens.js";
 import { numeroOcorrencia, ocorrenciaStore, type Ocorrencia } from "./store.js";
 

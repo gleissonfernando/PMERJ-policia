@@ -6,7 +6,7 @@ import { diagLog, idadeInteracao } from "../lib/diagLog.js";
 /**
  * Conexão permanente do bot com o Discord (gateway). Recebe em tempo real:
  *   - entradas e saídas de membros  → anúncios (Entrada e Saída)
- *   - cliques em botões e formulários → painel "Pedir Set" no Discord
+ *   - cliques em botões e formulários → painel "Funcional" no Discord
  *
  * Exige no Developer Portal → Bot → "Server Members Intent" ligado.
  * Se a conexão falhar, a API continua funcionando normalmente (só sem eventos).

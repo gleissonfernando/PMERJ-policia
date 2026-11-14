@@ -24,7 +24,7 @@ const db = jsonFile<SetData>(
 );
 
 const ouvintesPatentes: Array<() => void> = [];
-/** Avisado quando as patentes (ordem, sigla, nome ou cargo) mudam no Pedir Set. */
+/** Avisado quando as patentes (ordem, sigla, nome ou cargo) mudam no Funcional. */
 export const onPatentesMudaram = (fn: () => void) => void ouvintesPatentes.push(fn);
 
 export const setStore = {

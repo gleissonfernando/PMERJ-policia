@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { emojiLogo } from "../branding/emoji.js";
 import { addReaction, addRole, botAtivo, FLAG_COMPONENTS_V2, getMember, postMessage, removeRole, sendLog, setNickname, type MembroDiscord } from "../discord/bot.js";
-import { APELIDO_MAX, montarApelido } from "../set/apelido.js";
-import { setStore } from "../set/store.js";
-import type { Patente } from "../set/types.js";
+import { APELIDO_MAX, montarApelido } from "../funcional/apelido.js";
+import { setStore } from "../funcional/store.js";
+import type { Patente } from "../funcional/types.js";
 import { promocaoStore, type PatenteFoto, type Promocao, type StatusAcao } from "./store.js";
 
 /**
@@ -11,7 +11,7 @@ import { promocaoStore, type PatenteFoto, type Promocao, type StatusAcao } from 
  *   - tira o cargo da patente antiga (e de qualquer outra patente) e dá o da nova
  *   - no apelido, troca SÓ a sigla da patente — nome e ID continuam
  *   - registra no histórico, atualiza o set e anuncia no canal configurado
- * As patentes (ordem = hierarquia, sigla, cargo) são as do Pedir Set.
+ * As patentes (ordem = hierarquia, sigla, cargo) são as do Funcional.
  */
 
 export interface Quem {

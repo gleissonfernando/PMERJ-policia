@@ -5,7 +5,7 @@ import type { Session } from "../auth/sessions.js";
 import { botAtivo, listRoles, listTextChannels, memberRoles } from "../discord/bot.js";
 import { gatewayStatus } from "../discord/gateway.js";
 import { rateLimit } from "../security/rate-limit.js";
-import { setStore } from "../set/store.js";
+import { setStore } from "../funcional/store.js";
 import { podePromover, podeRebaixar } from "./service.js";
 import { promocaoStore } from "./store.js";
 
@@ -63,7 +63,7 @@ promocaoRoutes.put("/config", writeLimiter, requireAdmin, async (c) => {
   const session = c.get("session");
   const parsed = configBody.safeParse(await c.req.json().catch(() => null));
   if (!parsed.success) return c.json({ error: issueCode(parsed.error) }, 422);
-  // Patentes e cargos vêm do Pedir Set (fonte única): aqui só as regras do /promoção e /rebaixamento.
+  // Patentes e cargos vêm do Funcional (fonte única): aqui só as regras do /promoção e /rebaixamento.
   const cfg = parsed.data;
   await promocaoStore.saveConfig({ ...cfg, atualizadoEm: Date.now(), atualizadoPor: session.user.id });
   console.info(`[promocao] configuração alterada por discord:${session.user.id}`);

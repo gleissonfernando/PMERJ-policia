@@ -27,7 +27,7 @@ export interface HierarquiaConfig {
   /** Mostra "Vago" nos níveis sem ninguém (desligado = o nível some do painel). */
   mostrarVagos: boolean;
   /**
-   * patentes = os níveis vêm do Pedir Set (cada patente com cargo, da mais alta para a mais baixa) e
+   * patentes = os níveis vêm do Funcional (cada patente com cargo, da mais alta para a mais baixa) e
    * `niveis` vira a lista de níveis EXTRAS acima delas (ex.: Comando) · manual = só `niveis`.
    */
   origem: "patentes" | "manual";

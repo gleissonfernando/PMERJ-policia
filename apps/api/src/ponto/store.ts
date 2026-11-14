@@ -18,7 +18,7 @@ export interface MensagemFixa {
 }
 
 export interface PontoConfig {
-  /** Quem bate ponto: quem tem um destes cargos. Vazio = quem tem o set aprovado no Pedir Set. */
+  /** Quem bate ponto: quem tem um destes cargos. Vazio = quem tem o set aprovado no Funcional. */
   cargosBater: string[];
   /** Aprovam ou reprovam as horas nos canais temporários. */
   cargosAprovadores: string[];

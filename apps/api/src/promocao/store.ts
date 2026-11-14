@@ -2,7 +2,7 @@ import { jsonFile } from "../lib/jsonFile.js";
 
 /**
  * apps/api/data/promocao.json — configuração e histórico das promoções.
- * As PATENTES (sigla + cargo) são as mesmas do Pedir Set: uma lista só para o sistema todo.
+ * As PATENTES (sigla + cargo) são as mesmas do Funcional: uma lista só para o sistema todo.
  */
 
 export interface PromocaoConfig {

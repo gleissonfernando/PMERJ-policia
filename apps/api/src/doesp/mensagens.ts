@@ -1,7 +1,7 @@
 import { emojiLogo } from "../branding/emoji.js";
 import type { MessageBody } from "../discord/bot.js";
 import { env } from "../env.js";
-import { cabecalho } from "../set/brasao.js";
+import { cabecalho } from "../funcional/brasao.js";
 import { LIMITES_MIDIA } from "./media.js";
 import { LIMITES, numeroRequerimento, type Rascunho, type Requerimento, type StatusRequerimento } from "./store.js";
 

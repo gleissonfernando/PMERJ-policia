@@ -1,25 +1,25 @@
 import { ClipboardCheck, History, IdCard, Loader2, Settings2 } from 'lucide-react'
-import { Aprovacoes } from '@/components/set/Aprovacoes'
-import { SetConfig } from '@/components/set/SetConfig'
-import { Recentes } from '@/components/set/Recentes'
-import { SetForm } from '@/components/set/SetForm'
+import { Aprovacoes } from '@/components/funcional/Aprovacoes'
+import { SetConfig } from '@/components/funcional/SetConfig'
+import { Recentes } from '@/components/funcional/Recentes'
+import { SetForm } from '@/components/funcional/SetForm'
 import { Tabs, useAba, type Aba } from '@/components/Tabs'
 import { Alert } from '@/components/ui'
 import { useLogoUrl } from '@/lib/branding'
 import { cn } from '@/lib/cn'
-import { useSet } from '@/lib/set'
+import { useFuncional } from '@/lib/funcional'
 import { usePainelMe } from '@/lib/usePainelMe'
 
 type Id = 'meu' | 'aprovacoes' | 'recentes' | 'config'
 
-export function PedirSet() {
+export function Funcional() {
   const me = usePainelMe()
-  const set = useSet()
+  const set = useFuncional()
   const { data } = set
   const logo = useLogoUrl()
 
   const abas: Aba<Id>[] = [
-    { id: 'meu', label: 'Meu set', icon: IdCard },
+    { id: 'meu', label: 'Minha funcional', icon: IdCard },
     ...(data?.podeAprovar ? [{ id: 'aprovacoes' as const, label: 'Aprovações', icon: ClipboardCheck, count: data.pendentes.length }] : []),
     { id: 'recentes', label: 'Recentes', icon: History },
     ...(data?.admin ? [{ id: 'config' as const, label: 'Configurações', icon: Settings2 }] : []),
@@ -47,7 +47,7 @@ export function PedirSet() {
           <img src={logo} alt="Logo da Polícia Militar do Estado do Rio de Janeiro" width={78} height={100} className="h-[100px] w-auto shrink-0 drop-shadow-[0_10px_24px_rgba(0,0,0,.5)]" />
           <div>
           <span className="kicker">Identificação</span>
-          <h1 className="display mt-2 text-[clamp(2rem,4vw,2.6rem)]">Pedir Set</h1>
+          <h1 className="display mt-2 text-[clamp(2rem,4vw,2.6rem)]">Funcional</h1>
           <p className="mt-1.5 max-w-xl text-muted">
             Informe patente, nome e ID. O apelido no Discord vira <span className="font-semibold text-ink">prefixo da patente + nome + ID</span>
             {data.config.modo === 'aprovacao' ? ' depois que a equipe aprovar.' : ' na hora.'}
@@ -61,7 +61,7 @@ export function PedirSet() {
           )}
         >
           <span className={cn('size-2 shrink-0 rounded-full', status === 'pendente' ? 'animate-siren bg-[#f59e0b]' : status === 'aplicado' ? 'bg-success' : status === 'falhou' ? 'bg-danger' : 'bg-muted/60')} />
-          {pendente ? `Aguardando · ${pendente.apelido}` : data.meu ? data.meu.apelido : 'Sem set'}
+          {pendente ? `Aguardando · ${pendente.apelido}` : data.meu ? data.meu.apelido : 'Sem funcional'}
         </span>
       </div>
 

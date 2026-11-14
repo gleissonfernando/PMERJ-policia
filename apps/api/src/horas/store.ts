@@ -1,6 +1,6 @@
 import { cursoStore } from "../curso/store.js";
 import { jsonFile } from "../lib/jsonFile.js";
-import { setStore } from "../set/store.js";
+import { setStore } from "../funcional/store.js";
 
 /**
  * Sistema de Horas (documento "horas" no banco): requisitos de cada promoção

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { isAdmin, requireAdmin, requirePainel, type PainelEnv } from "../auth/guards.js";
 import type { Session } from "../auth/sessions.js";
 import { botAtivo, listRoles, listTextChannels, memberRoles } from "../discord/bot.js";
-import { setStore } from "../set/store.js";
+import { setStore } from "../funcional/store.js";
 import { rateLimit } from "../security/rate-limit.js";
 import {
   abrirTurma,

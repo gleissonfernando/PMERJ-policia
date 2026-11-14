@@ -5,9 +5,9 @@ import { usePainelMe } from '@/lib/usePainelMe'
 
 const MODULOS: Array<{ to: string; icon: LucideIcon; title: string; text: string }> = [
   {
-    to: '/painel/set',
+    to: '/painel/funcional',
     icon: IdCard,
-    title: 'Pedir Set',
+    title: 'Funcional',
     text: 'Informe patente, nome e ID e receba seu apelido no Discord na hora.',
   },
   {

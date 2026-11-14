@@ -6,7 +6,7 @@ export interface CursoConfig {
   descricao: string;
   /** Desativado: não abre turmas novas. Quem já tem o curso continua com ele no /perfil. */
   ativo: boolean;
-  /** Patente mínima para entrar (id das patentes do Pedir Set). null = qualquer. */
+  /** Patente mínima para entrar (id das patentes do Funcional). null = qualquer. */
   patenteMinimaId: string | null;
   /** Cargo do Discord entregue a quem conclui o curso. */
   cargoId: string | null;

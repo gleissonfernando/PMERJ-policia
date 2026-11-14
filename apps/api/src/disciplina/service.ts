@@ -20,7 +20,7 @@ import {
 } from "../discord/bot.js";
 import { env } from "../env.js";
 import { patenteAtual, patentePelaSigla } from "../promocao/service.js";
-import { brasao } from "../set/brasao.js";
+import { brasao } from "../funcional/brasao.js";
 import { disciplinaStore, type NivelAdvertencia, type RegistroDisciplinar, type Reuniao, type TipoRegistro } from "./store.js";
 
 /**

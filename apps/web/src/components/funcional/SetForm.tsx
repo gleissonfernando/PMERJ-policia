@@ -5,11 +5,11 @@ import { Alert } from '@/components/ui'
 import { montarApelido } from '@/lib/apelido'
 import { avatarUrl, type Me } from '@/lib/api'
 import { fmtDataHora, fmtRelativo } from '@/lib/format'
-import { erroSet, type SetApi, type SetEstado, type SetRegistro } from '@/lib/set'
+import { erroFuncional, type FuncionalApi, type SetEstado, type SetRegistro } from '@/lib/funcional'
 import { DiscordPreview } from './DiscordPreview'
 
-/** Aba "Meu set": formulário + prévia ao vivo + situação do set e do pedido. */
-export function SetForm({ me, data, set }: { me: Me; data: SetEstado; set: SetApi }) {
+/** Aba "Minha funcional": formulário + prévia ao vivo + situação do set e do pedido. */
+export function SetForm({ me, data, set }: { me: Me; data: SetEstado; set: FuncionalApi }) {
   const { config, meu, meuPedido } = data
   const aprovacao = config.modo === 'aprovacao'
   const pendente = meuPedido?.status === 'pendente' ? meuPedido : null
@@ -43,14 +43,14 @@ export function SetForm({ me, data, set }: { me: Me; data: SetEstado; set: SetAp
   const rotulo = semMudanca
     ? pendente
       ? 'Pedido já enviado com estes dados'
-      : 'Este já é o seu set'
+      : 'Esta já é a sua funcional'
     : aprovacao
       ? pendente
         ? 'Atualizar pedido'
         : 'Enviar para aprovação'
       : meu
-        ? 'Atualizar set'
-        : 'Pedir set'
+        ? 'Atualizar funcional'
+        : 'Pedir funcional'
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -62,7 +62,7 @@ export function SetForm({ me, data, set }: { me: Me; data: SetEstado; set: SetAp
       await set.aplicar({ nome: nomeLimpo, gameId, patenteId, orgaoId: config.campos.orgao ? orgaoId : null })
       setEnviado(true)
     } catch (err) {
-      setError(erroSet(err))
+      setError(erroFuncional(err))
     } finally {
       setSending(false)
     }
@@ -74,7 +74,7 @@ export function SetForm({ me, data, set }: { me: Me; data: SetEstado; set: SetAp
     try {
       await set.cancelar()
     } catch (err) {
-      setError(erroSet(err))
+      setError(erroFuncional(err))
     } finally {
       setCancelando(false)
     }
@@ -85,7 +85,7 @@ export function SetForm({ me, data, set }: { me: Me; data: SetEstado; set: SetAp
       <Card>
         <CardHeader
           icon={<IdCard className="size-4.5" />}
-          title={pendente ? 'Atualizar meu pedido' : meu ? 'Atualizar meu set' : 'Pedir meu set'}
+          title={pendente ? 'Atualizar meu pedido' : meu ? 'Atualizar minha funcional' : 'Pedir minha funcional'}
           hint={aprovacao ? 'Seus dados vão para a equipe analisar. Aprovado, o apelido muda no Discord.' : 'Seus dados viram o apelido no servidor do Discord, na hora.'}
         />
         <form onSubmit={submit} className="grid gap-5 p-6">
@@ -171,7 +171,7 @@ export function SetForm({ me, data, set }: { me: Me; data: SetEstado; set: SetAp
 
         {meu && !pendente && !enviado && (
           <Card className="p-6">
-            <span className="kicker">Set atual</span>
+            <span className="kicker">Funcional atual</span>
             <div className="display mt-1 truncate text-lg">{meu.apelido}</div>
             <p className="mt-1 text-xs text-muted">
               {meu.decididoPor ? <>Aprovado por @{meu.decididoPor.username}</> : <>Aplicado</>} em {fmtDataHora(meu.decididoEm ?? meu.em)}.
@@ -185,7 +185,7 @@ export function SetForm({ me, data, set }: { me: Me; data: SetEstado; set: SetAp
         {config.painel && (
           <div className="flex items-start gap-3 rounded-[14px] border border-line bg-surface/70 px-4 py-3.5 text-xs text-muted">
             <MessageSquare className="mt-0.5 size-4 shrink-0" />
-            <span>Também dá para pedir o set direto no Discord, pelo botão “Pedir set” no canal de identificação.</span>
+            <span>Também dá para pedir a funcional direto no Discord, pelo botão “Pedir funcional” no canal de identificação.</span>
           </div>
         )}
       </div>
@@ -215,7 +215,7 @@ const STATUS = {
     text: 'O Discord recusou a troca do apelido (cargo do bot abaixo do seu, ou você é o dono do servidor). Avise a administração.',
     cls: 'text-danger',
   },
-  desligado: { icon: Bot, text: 'Set registrado. A troca automática de apelido está desligada.', cls: 'text-muted' },
+  desligado: { icon: Bot, text: 'Funcional registrada. A troca automática de apelido está desligada.', cls: 'text-muted' },
 } as const
 
 function StatusApelido({ registro }: { registro: SetRegistro }) {

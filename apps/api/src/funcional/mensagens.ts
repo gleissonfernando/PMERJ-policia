@@ -69,7 +69,7 @@ export function mensagemPedido(r: SetRegistro, opts: { expulsar: boolean; apagaE
         type: 17,
         accent_color: COR[r.status],
         components: flat(
-          cabecalho([`## Pedido de set`, `-# Polícia Militar do Estado do Rio de Janeiro`]),
+          cabecalho([`## Pedido de funcional`, `-# Polícia Militar do Estado do Rio de Janeiro`]),
           { type: 14, divider: true, spacing: 1 },
           {
             type: 9,
@@ -112,14 +112,14 @@ export function dmResultado(r: SetRegistro, servidor: string, expulso: boolean):
   const aprovado = r.status === "aprovado";
   const linhas = aprovado
     ? [
-        "## ✅ Seu set foi aprovado",
+        "## ✅ Sua funcional foi aprovada",
         r.statusApelido === "aplicado"
           ? `Seu apelido em **${servidor}** agora é **${r.apelido}**.`
           : `Apelido aprovado: **${r.apelido}**. A troca automática não foi feita — avise a administração.`,
         ...(r.decididoPor ? [`-# Aprovado por @${r.decididoPor.username}`] : []),
       ]
     : [
-        "## ❌ Seu set foi reprovado",
+        "## ❌ Sua funcional foi reprovada",
         `Pedido: **${r.apelido}**`,
         ...(r.motivo ? ["**Motivo:**", `> ${limparMotivo(r.motivo)}`] : []),
         "",
@@ -133,7 +133,7 @@ export function dmResultado(r: SetRegistro, servidor: string, expulso: boolean):
       {
         type: 17,
         accent_color: COR[aprovado ? "aprovado" : "reprovado"],
-        components: flat(cabecalho([linhas.join("\n")]), { type: 10, content: "-# PMERJ · Pedir Set" }),
+        components: flat(cabecalho([linhas.join("\n")]), { type: 10, content: "-# PMERJ · Funcional" }),
       },
     ],
   };

@@ -10,7 +10,7 @@ import {
   type MessageBody,
 } from "../discord/bot.js";
 import type { RawInteraction, RawMensagem } from "../discord/gateway.js";
-import { brasao, cabecalho } from "../set/brasao.js";
+import { brasao, cabecalho } from "../funcional/brasao.js";
 import {
   abrirTicket,
   assumir,

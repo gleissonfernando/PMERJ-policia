@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, ApiError } from './api'
 import type { CanalTexto, Cargo } from './discord'
-import type { Patente } from './set'
+import type { Patente } from './funcional'
 
 /* ---------- Tipos (espelham a API) ---------- */
 

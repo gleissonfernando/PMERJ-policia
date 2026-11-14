@@ -439,7 +439,7 @@ function Config({ data, ponto }: { data: PontoEstado; ponto: PontoApi }) {
         <CardHeader
           icon={<UserRound className="size-4.5" />}
           title="Quem bate ponto"
-          hint={draft.cargosBater.length ? "Só quem tem um destes cargos entra em serviço, pelo botão ou pelo canal de voz." : "Nenhum cargo escolhido: vale quem tem o set aprovado no Pedir Set."}
+          hint={draft.cargosBater.length ? "Só quem tem um destes cargos entra em serviço, pelo botão ou pelo canal de voz." : "Nenhum cargo escolhido: vale quem tem o set aprovado no Funcional."}
           action={<span className="text-[11px] font-extrabold uppercase tracking-widest text-muted">{draft.cargosBater.length} de 25</span>}
         />
         <div className="p-5">

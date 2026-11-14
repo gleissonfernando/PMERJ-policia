@@ -36,7 +36,7 @@ export interface SetConfig {
   expulsarAoReprovar: boolean;
   /** Canal onde o bot registra cada set aplicado/reprovado (opcional). */
   logCanalId: string | null;
-  /** Mensagem do painel "Pedir Set" publicada no Discord. */
+  /** Mensagem do painel "Funcional" publicada no Discord. */
   painel: { canalId: string; mensagemId: string } | null;
   atualizadoEm: number;
   atualizadoPor: string | null;

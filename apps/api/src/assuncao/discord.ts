@@ -11,7 +11,7 @@ import {
 } from "../discord/bot.js";
 import type { RawInteraction } from "../discord/gateway.js";
 import { env } from "../env.js";
-import { brasao } from "../set/brasao.js";
+import { brasao } from "../funcional/brasao.js";
 import { customEditar, formulario, painelMensagem, PREFIXO, resultadoMensagem, SETOR_MAX, tituloAssuncao, VIATURA_MAX, type Preenchido } from "./mensagem.js";
 import { assuncaoStore } from "./store.js";
 import type { Assuncao, PolicialRegistro } from "./types.js";

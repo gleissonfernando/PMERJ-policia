@@ -5,7 +5,7 @@ import type { Session } from "../auth/sessions.js";
 import { botAtivo, listRoles, listTextChannels } from "../discord/bot.js";
 import { gatewayStatus } from "../discord/gateway.js";
 import { rateLimit } from "../security/rate-limit.js";
-import { setStore } from "../set/store.js";
+import { setStore } from "../funcional/store.js";
 import { apagarPainel, HierarquiaError, montar, niveisEfetivos, publicar } from "./service.js";
 import { hierarquiaStore, LIMITES } from "./store.js";
 
@@ -50,7 +50,7 @@ async function estado(session: Session) {
     /** null = lista de membros ainda carregando (ou bot offline). */
     arvore: arvore?.map((n) => ({ nivelId: n.nivel.id, cargoId: n.nivel.cargoId, titulo: n.titulo, emoji: n.nivel.emoji, membros: n.membros })) ?? null,
     limites: LIMITES,
-    /** Patentes do Pedir Set (da mais baixa para a mais alta), para o modo sincronizado. */
+    /** Patentes do Funcional (da mais baixa para a mais alta), para o modo sincronizado. */
     patentes: setStore.config().patentes.map((p) => ({ id: p.id, nome: p.nome, prefixo: p.prefixo, cargoId: p.cargoId ?? null })),
     /** Níveis que valem agora (extras + patentes, ou só os manuais). */
     niveisEfetivos: niveisEfetivos(),

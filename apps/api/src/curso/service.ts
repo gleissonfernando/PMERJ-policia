@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { addRole, createScheduledEvent, listTextChannels, removeRole, sendLog, updateScheduledEvent } from "../discord/bot.js";
 import { env } from "../env.js";
-import { setStore } from "../set/store.js";
+import { setStore } from "../funcional/store.js";
 import { emitirCertificados, revogarCertificado } from "./certificado.js";
 import { cursoStore } from "./store.js";
 import type { CursoConfig, Participante, Turma } from "./types.js";

@@ -1,8 +1,8 @@
 import { emojiLogo } from "../branding/emoji.js";
 import { avatarDoMembro, editMessage, FLAG_COMPONENTS_V2, getMember, postMessage, type MessageBody } from "../discord/bot.js";
 import { env } from "../env.js";
-import { brasao, cabecalho } from "../set/brasao.js";
-import { setStore } from "../set/store.js";
+import { brasao, cabecalho } from "../funcional/brasao.js";
+import { setStore } from "../funcional/store.js";
 import { cursoStore } from "./store.js";
 import type { Certificado, CursoConfig, Participante, Turma } from "./types.js";
 

@@ -1,6 +1,6 @@
 import { emojiLogo } from "../branding/emoji.js";
 import { FLAG_COMPONENTS_V2, type MessageBody } from "../discord/bot.js";
-import { cabecalho } from "../set/brasao.js";
+import { cabecalho } from "../funcional/brasao.js";
 import { LIMITES, type Arma, type Item, type Movimento, type TipoMovimento } from "./store.js";
 
 /** Todo custom_id do módulo começa com "ars:". */

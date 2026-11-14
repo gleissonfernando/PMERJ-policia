@@ -82,7 +82,7 @@ export function Configuracoes({ data, api }: { data: HorasEstado; api: HorasApi 
         <CardHeader
           icon={<ListChecks className="size-4.5" />}
           title="Requisitos por promoção"
-          hint="Patentes e ordem vêm do Pedir Set. Horas comprovadas e cursos são conferidos sozinhos; os demais requisitos aparecem no alerta para o Comando conferir."
+          hint="Patentes e ordem vêm do Funcional. Horas comprovadas e cursos são conferidos sozinhos; os demais requisitos aparecem no alerta para o Comando conferir."
           action={
             <Button size="sm" variant="ghost" onClick={novaRegra} disabled={draft.regras.length >= Math.min(40, data.patentes.length)}>
               <Plus className="size-3.5" /> Promoção

@@ -269,7 +269,7 @@ function EditorCurso({
           <Field label="Descrição" htmlFor={id('desc')} hint={`Aparece na mensagem da turma. ${curso.descricao.length}/600`}>
             <Textarea id={id('desc')} value={curso.descricao} maxLength={600} rows={3} onChange={(e) => onChange({ descricao: e.target.value })} />
           </Field>
-          <Field label="Patente mínima para entrar" htmlFor={id('pmin')} hint="Usa o set (Pedir Set) da pessoa. Qualquer patente = não exige set.">
+          <Field label="Patente mínima para entrar" htmlFor={id('pmin')} hint="Usa o set (Funcional) da pessoa. Qualquer patente = não exige set.">
             <Select id={id('pmin')} value={curso.patenteMinimaId ?? ''} onChange={(e) => onChange({ patenteMinimaId: e.target.value || null })}>
               <option value="">Qualquer patente</option>
               {visao.patentes.map((p) => (

@@ -12,7 +12,7 @@ import {
   type MessageBody,
 } from "../discord/bot.js";
 import type { RawInteraction } from "../discord/gateway.js";
-import { brasao } from "../set/brasao.js";
+import { brasao } from "../funcional/brasao.js";
 import { env } from "../env.js";
 import {
   anexosAnuncio,

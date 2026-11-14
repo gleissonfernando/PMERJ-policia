@@ -119,7 +119,7 @@ const ERROS: Record<string, string> = {
   sem_pendente: 'Você não tem pedido aguardando aprovação.',
   nao_encontrado: 'Pedido não encontrado.',
   ja_decidido: 'Este pedido já foi analisado por outra pessoa.',
-  nao_aprovador: 'Só os cargos aprovadores configurados podem aprovar ou reprovar sets.',
+  nao_aprovador: 'Só os cargos aprovadores configurados podem aprovar ou reprovar funcionais.',
   proprio_pedido: 'Você não pode aprovar ou reprovar o seu próprio pedido.',
   bot_desligado: 'O bot não está configurado no servidor (DISCORD_BOT_TOKEN).',
   falha_publicar: 'O Discord recusou a mensagem. Confira se o bot pode ver e enviar mensagens nesse canal.',
@@ -127,15 +127,17 @@ const ERROS: Record<string, string> = {
   muitas_requisicoes: 'Muitas tentativas. Aguarde um minuto.',
 }
 
-export function erroSet(err: unknown): string {
+/** Rota do módulo na API (também é o id do módulo nas permissões da Equipe). */
+const BASE = '/funcional'
+
+export function erroFuncional(err: unknown): string {
   if (err instanceof ApiError) return ERROS[err.message] ?? 'Não foi possível concluir. Verifique os dados e tente novamente.'
-  console.error('[set] falha', err)
-  const detalhe = err instanceof Error ? `${err.name}: ${err.message}` : String(err)
-  return `Falha de conexão com o servidor. (${detalhe.slice(0, 160)})`
+  console.error('[funcional] falha', err)
+  return 'Falha de conexão com o servidor. Tente novamente em instantes.'
 }
 
-/** Estado do Pedir Set + ações. Atualiza ao voltar para a aba. */
-export function useSet() {
+/** Estado do Funcional + ações. Atualiza ao voltar para a aba. */
+export function useFuncional() {
   const [data, setData] = useState<SetEstado | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const busy = useRef(false)
@@ -143,10 +145,10 @@ export function useSet() {
   const reload = useCallback(async () => {
     if (busy.current) return
     try {
-      setData(await api.get<SetEstado>('/set'))
+      setData(await api.get<SetEstado>(BASE))
       setLoadError(null)
     } catch (err) {
-      setLoadError(erroSet(err))
+      setLoadError(erroFuncional(err))
     }
   }, [])
 
@@ -170,13 +172,13 @@ export function useSet() {
     data,
     loadError,
     reload,
-    aplicar: (input: PedidoInput) => run(() => api.post<SetEstado>('/set', input)),
-    salvarConfig: (cfg: SetConfigInput) => run(() => api.put<SetEstado>('/set/config', cfg)),
-    publicarPainel: (canalId: string) => run(() => api.post<SetEstado>('/set/painel', { canalId })),
-    cancelar: () => run(() => api.post<SetEstado>('/set/cancelar')),
-    aprovar: (id: string) => run(() => api.post<SetEstado>(`/set/${encodeURIComponent(id)}/aprovar`, {})),
-    reprovar: (id: string, motivo: string) => run(() => api.post<SetEstado>(`/set/${encodeURIComponent(id)}/reprovar`, { motivo: motivo || null })),
+    aplicar: (input: PedidoInput) => run(() => api.post<SetEstado>(BASE, input)),
+    salvarConfig: (cfg: SetConfigInput) => run(() => api.put<SetEstado>(`${BASE}/config`, cfg)),
+    publicarPainel: (canalId: string) => run(() => api.post<SetEstado>(`${BASE}/painel`, { canalId })),
+    cancelar: () => run(() => api.post<SetEstado>(`${BASE}/cancelar`)),
+    aprovar: (id: string) => run(() => api.post<SetEstado>(`${BASE}/${encodeURIComponent(id)}/aprovar`, {})),
+    reprovar: (id: string, motivo: string) => run(() => api.post<SetEstado>(`${BASE}/${encodeURIComponent(id)}/reprovar`, { motivo: motivo || null })),
   }
 }
 
-export type SetApi = ReturnType<typeof useSet>
+export type FuncionalApi = ReturnType<typeof useFuncional>

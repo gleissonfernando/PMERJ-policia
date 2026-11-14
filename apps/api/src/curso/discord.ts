@@ -11,8 +11,8 @@ import {
   type MessageBody,
 } from "../discord/bot.js";
 import type { RawInteraction } from "../discord/gateway.js";
-import { brasao, cabecalho } from "../set/brasao.js";
-import { setStore } from "../set/store.js";
+import { brasao, cabecalho } from "../funcional/brasao.js";
+import { setStore } from "../funcional/store.js";
 import {
   abrirTurma,
   cancelarTurma,

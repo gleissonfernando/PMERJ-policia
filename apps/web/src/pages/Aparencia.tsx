@@ -191,7 +191,7 @@ export function Aparencia() {
               <div className="overflow-hidden rounded-lg border border-white/6 bg-[#2b2d31]" style={{ borderLeft: '4px solid #e10600' }}>
                 <div className="flex gap-3 p-4">
                   <div className="min-w-0 flex-1">
-                    <div className="text-lg font-bold text-[#f2f3f5]">Pedir Set</div>
+                    <div className="text-lg font-bold text-[#f2f3f5]">Funcional</div>
                     <p className="mt-1 text-sm">Solicite sua identificação na Polícia Militar do Estado do Rio de Janeiro.</p>
                   </div>
                   <img src={mostrada} alt="" className="size-[64px] shrink-0 object-contain" />
@@ -232,7 +232,7 @@ function AtualizarPaineis() {
     <Card className="p-6">
       <span className="kicker">Painéis no Discord</span>
       <p className="mt-2 text-sm text-muted">
-        Troca a logo e o emoji do rodapé de uma vez: em todos os painéis publicados (Pedir Set, Anúncio, Assunções, Corregedoria, Disciplina, Bate-ponto, DOESP, Ocorrência, Comunicados, Cursos e Hierarquia) e nas mensagens que o bot já enviou (as 100 últimas de cada canal: registros, boletins, comunicados…). Acontece sozinho ao trocar a logo; pode levar alguns minutos.
+        Troca a logo e o emoji do rodapé de uma vez: em todos os painéis publicados (Funcional, Anúncio, Assunções, Corregedoria, Disciplina, Bate-ponto, DOESP, Ocorrência, Comunicados, Cursos e Hierarquia) e nas mensagens que o bot já enviou (as 100 últimas de cada canal: registros, boletins, comunicados…). Acontece sozinho ao trocar a logo; pode levar alguns minutos.
       </p>
       <Button className="mt-4" onClick={atualizar} loading={rodando}>
         {!rodando && <RefreshCw className="size-4" />} {rodando ? 'Atualizando painéis…' : 'Atualizar todos os painéis'}

@@ -1,8 +1,8 @@
 import { emojiLogo } from "../branding/emoji.js";
 import { deleteMessage, editMessage, FLAG_COMPONENTS_V2, listRoles, postMessage, type MessageBody } from "../discord/bot.js";
 import { membrosDoServidor } from "../discord/gateway.js";
-import { brasao, cabecalho } from "../set/brasao.js";
-import { setStore } from "../set/store.js";
+import { brasao, cabecalho } from "../funcional/brasao.js";
+import { setStore } from "../funcional/store.js";
 import { hierarquiaStore, type Nivel } from "./store.js";
 
 /**
@@ -25,7 +25,7 @@ export interface NivelMontado {
 
 /**
  * Níveis que valem agora. No modo "patentes": extras (manuais) primeiro, depois as patentes do
- * Pedir Set que têm cargo, da mais alta para a mais baixa. Muda sozinho quando o Pedir Set muda.
+ * Funcional que têm cargo, da mais alta para a mais baixa. Muda sozinho quando o Funcional muda.
  */
 export function niveisEfetivos(): Array<Nivel & { patenteId?: string }> {
   const c = hierarquiaStore.config();
@@ -149,7 +149,7 @@ const assinatura = (arvore: NivelMontado[]) => {
 async function publicarAgora(recriar: boolean) {
   const c = hierarquiaStore.config();
   if (!c.canalId) throw new HierarquiaError("Escolha e salve o canal do painel antes de publicar.");
-  if (!niveisEfetivos().length) throw new HierarquiaError(c.origem === "patentes" ? "Nenhuma patente tem cargo no Pedir Set. Configure os cargos das patentes lá." : "Adicione pelo menos um nível (cargo) à hierarquia.");
+  if (!niveisEfetivos().length) throw new HierarquiaError(c.origem === "patentes" ? "Nenhuma patente tem cargo no Funcional. Configure os cargos das patentes lá." : "Adicione pelo menos um nível (cargo) à hierarquia.");
   const arvore = await montar();
   if (!arvore) throw new HierarquiaError("A lista de membros ainda está carregando (o bot precisa estar online). Tente em instantes.");
 

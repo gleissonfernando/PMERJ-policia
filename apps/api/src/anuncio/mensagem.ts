@@ -1,7 +1,7 @@
 import { emojiLogo } from "../branding/emoji.js";
 import { logoDiscord } from "../branding/logo.js";
 import { FLAG_COMPONENTS_V2, type Arquivo, type MessageBody } from "../discord/bot.js";
-import { cabecalho } from "../set/brasao.js";
+import { cabecalho } from "../funcional/brasao.js";
 import type { AnuncioConfig } from "./types.js";
 
 /**

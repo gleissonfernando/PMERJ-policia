@@ -15,8 +15,8 @@ import { inteligenciaStore } from "../inteligencia/store.js";
 import { numeroOcorrencia, ocorrenciaStore, type Ocorrencia } from "../ocorrencia/store.js";
 import { pontoStore, type Ponto } from "../ponto/store.js";
 import { promocaoStore } from "../promocao/store.js";
-import { brasao, cabecalho } from "../set/brasao.js";
-import { setStore } from "../set/store.js";
+import { brasao, cabecalho } from "../funcional/brasao.js";
+import { setStore } from "../funcional/store.js";
 import { boletimStore, numeroBoletim, type RelatorioConfig } from "./store.js";
 
 /**
