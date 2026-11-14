@@ -7,6 +7,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    // Windows: se o build roda com o drive em minúscula (c:\ — ex.: npm -w a partir do VS Code),
+    // o React era resolvido por dois caminhos e entrava duas vezes no bundle → tela preta
+    // ("Cannot read properties of null (reading 'useState')"). Força uma cópia só.
+    dedupe: ['react', 'react-dom', 'react-router'],
   },
   server: {
     port: 5173,
