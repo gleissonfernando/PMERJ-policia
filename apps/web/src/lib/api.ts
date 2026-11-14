@@ -10,7 +10,24 @@ export class ApiError extends Error {
   }
 }
 
+/** Esperas entre tentativas de leitura quando a conexão cai (proxy/Cloudflare, rede oscilando). */
+const RETRY_GET_MS = [400, 1200, 2500]
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const method = (init.method ?? 'GET').toUpperCase()
+  if (method !== 'GET') return send<T>(path, init)
+  // Leitura é idempotente: se a conexão cair (não é resposta de erro do servidor), tenta de novo.
+  for (let tentativa = 0; ; tentativa++) {
+    try {
+      return await send<T>(path, init)
+    } catch (err) {
+      if (err instanceof ApiError || tentativa >= RETRY_GET_MS.length) throw err
+      await new Promise((r) => setTimeout(r, RETRY_GET_MS[tentativa]))
+    }
+  }
+}
+
+async function send<T>(path: string, init: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, {
     ...init,
     credentials: 'same-origin',
