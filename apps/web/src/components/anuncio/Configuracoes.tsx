@@ -62,7 +62,7 @@ export function Configuracoes({ me, data, anuncio }: { me: Me; data: AnuncioEsta
           action={<span className="text-[11px] font-extrabold uppercase tracking-widest text-muted">{draft.cargosPermitidos.length} de 25</span>}
         />
         <div className="grid gap-4 p-6">
-          <CargoPicker id="anuncio-cargos" cargos={data.cargos} selecionados={draft.cargosPermitidos} onChange={(cargosPermitidos) => patch({ cargosPermitidos })} max={25} />
+          <CargoPicker id="mural-cargos" cargos={data.cargos} selecionados={draft.cargosPermitidos} onChange={(cargosPermitidos) => patch({ cargosPermitidos })} max={25} />
           {draft.cargosPermitidos.length === 0 ? (
             <p className="flex items-start gap-2 rounded-xl border border-[#f59e0b]/40 bg-[#f59e0b]/10 px-4 py-3 text-xs text-[#fcd34d]">
               <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
@@ -85,8 +85,8 @@ export function Configuracoes({ me, data, anuncio }: { me: Me; data: AnuncioEsta
         <CardHeader icon={<Palette className="size-4.5" />} title="Aparência dos anúncios" hint="Rodapé e cor valem para todos os anúncios. A logo vem de Painel → Aparência." />
         <div className="grid gap-6 p-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="grid content-start gap-5">
-            <Field label="Texto do rodapé" htmlFor="anuncio-rodape" hint={`Fica no fim de todo anúncio, ao lado da logo. ${draft.rodape.length}/120`}>
-              <Input id="anuncio-rodape" value={draft.rodape} maxLength={120} onChange={(e) => patch({ rodape: e.target.value })} />
+            <Field label="Texto do rodapé" htmlFor="mural-rodape" hint={`Fica no fim de todo anúncio, ao lado da logo. ${draft.rodape.length}/120`}>
+              <Input id="mural-rodape" value={draft.rodape} maxLength={120} onChange={(e) => patch({ rodape: e.target.value })} />
             </Field>
 
             <div className="grid gap-1.5">
@@ -139,8 +139,8 @@ export function Configuracoes({ me, data, anuncio }: { me: Me; data: AnuncioEsta
       <Card>
         <CardHeader icon={<ScrollText className="size-4.5" />} title="Registro no Discord" hint="Canal onde o bot avisa cada anúncio publicado (autor, canal e link). Opcional." />
         <div className="p-6">
-          <Field label="Canal de log" htmlFor="anuncio-log">
-            <CanalSelect id="anuncio-log" canais={data.canais} value={draft.logCanalId} onChange={(logCanalId) => patch({ logCanalId })} vazio="Sem registro" />
+          <Field label="Canal de log" htmlFor="mural-log">
+            <CanalSelect id="mural-log" canais={data.canais} value={draft.logCanalId} onChange={(logCanalId) => patch({ logCanalId })} vazio="Sem registro" />
           </Field>
         </div>
       </Card>
@@ -309,8 +309,8 @@ function PainelDiscord({ data, anuncio }: { data: AnuncioEstado; anuncio: Anunci
         <BotStatus botAtivo={data.botAtivo} gateway={data.gateway} />
         {error && <Alert>{error}</Alert>}
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-          <Field label="Canal do painel" htmlFor="anuncio-painel">
-            <CanalSelect id="anuncio-painel" canais={data.canais} value={canalId} onChange={setCanalId} vazio="Escolha o canal…" disabled={!data.botAtivo} />
+          <Field label="Canal do painel" htmlFor="mural-painel">
+            <CanalSelect id="mural-painel" canais={data.canais} value={canalId} onChange={setCanalId} vazio="Escolha o canal…" disabled={!data.botAtivo} />
           </Field>
           <Button onClick={publicar} loading={sending} disabled={!canalId || !data.botAtivo} className="h-11">
             {!sending && <Send className="size-4" />} {mesmoCanal ? 'Atualizar mensagem' : 'Publicar no canal'}

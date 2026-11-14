@@ -49,15 +49,18 @@ interface Dados {
   historico: RegistroEquipe[];
 }
 
+/** id antigo → id novo. "set" virou o Funcional; "anuncio" virou "mural" (a palavra era barrada por bloqueadores de propaganda). */
+const IDS_RENOMEADOS: Record<string, string> = { set: "funcional", anuncio: "mural" };
+
 const db = jsonFile<Dados>(
   "equipe",
   () => ({ versao: 1, membros: [], historico: [] }),
   (raw) => ({
     versao: 1,
-    // "set" virou "funcional" (módulo renomeado): quem tinha acesso personalizado ao antigo continua com ele.
+    // Módulos com id renomeado: quem tinha acesso personalizado ao antigo continua com ele.
     membros: (Array.isArray(raw.membros) ? (raw.membros as MembroEquipe[]) : []).map((m) =>
-      Array.isArray(m.modulos) && m.modulos.includes("set")
-        ? { ...m, modulos: [...new Set(m.modulos.map((id) => (id === "set" ? "funcional" : id)))] }
+      Array.isArray(m.modulos) && m.modulos.some((id) => id in IDS_RENOMEADOS)
+        ? { ...m, modulos: [...new Set(m.modulos.map((id) => IDS_RENOMEADOS[id] ?? id))] }
         : m,
     ),
     historico: Array.isArray(raw.historico) ? raw.historico : [],

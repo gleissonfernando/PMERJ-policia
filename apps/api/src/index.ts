@@ -122,7 +122,8 @@ app.route("/api/funcional", funcionalRoutes);
 app.route("/api/entrada-saida", entradaSaidaRoutes);
 app.route("/api/curso", cursoRoutes);
 app.route("/api/branding", brandingRoutes);
-app.route("/api/anuncio", anuncioRoutes);
+// "/api/anuncio" era barrado por bloqueadores de propaganda (a palavra "anúncio"): rota neutra.
+app.route("/api/mural", anuncioRoutes);
 app.route("/api/assuncao", assuncaoRoutes);
 app.route("/api/inteligencia", inteligenciaRoutes);
 app.route("/api/corregedoria", corregedoriaRoutes);

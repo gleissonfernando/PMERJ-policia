@@ -84,7 +84,7 @@ export function useAnuncio() {
   const reload = useCallback(async () => {
     if (busy.current) return
     try {
-      setData(await api.get<AnuncioEstado>('/anuncio'))
+      setData(await api.get<AnuncioEstado>('/mural'))
       setLoadError(null)
     } catch (err) {
       setLoadError(erroAnuncio(err))
@@ -115,8 +115,8 @@ export function useAnuncio() {
     data,
     loadError,
     reload,
-    salvarConfig: (cfg: AnuncioConfigInput) => run(() => api.put<AnuncioEstado>('/anuncio/config', cfg)),
-    publicarPainel: (canalId: string) => run(() => api.post<AnuncioEstado>('/anuncio/painel', { canalId })),
+    salvarConfig: (cfg: AnuncioConfigInput) => run(() => api.put<AnuncioEstado>('/mural/config', cfg)),
+    publicarPainel: (canalId: string) => run(() => api.post<AnuncioEstado>('/mural/painel', { canalId })),
   }
 }
 

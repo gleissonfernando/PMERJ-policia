@@ -53,7 +53,7 @@ const NAV: Array<{ section: string; items: NavItem[] }> = [
   {
     section: 'Servidor',
     items: [
-      { to: '/painel/anuncio', label: 'Anúncio', icon: Megaphone, modulo: 'anuncio' },
+      { to: '/painel/mural', label: 'Anúncio', icon: Megaphone, modulo: 'mural' },
       { to: '/painel/entrada-saida', label: 'Entrada e Saída', icon: DoorOpen, modulo: 'entrada-saida' },
     ],
   },

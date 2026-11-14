@@ -19,7 +19,7 @@ export const MODULOS = [
   { id: "comunicado", nome: "Comunicados de Operação", grupo: "Efetivo" },
   { id: "arsenal", nome: "Retirada de Baú", grupo: "Efetivo" },
   { id: "curso", nome: "Cursos e Cadastro de cursos", grupo: "Formação" },
-  { id: "anuncio", nome: "Anúncio", grupo: "Servidor" },
+  { id: "mural", nome: "Anúncio", grupo: "Servidor" },
   { id: "entrada-saida", nome: "Entrada e Saída", grupo: "Servidor" },
   { id: "branding", nome: "Aparência", grupo: "Sistema" },
 ] as const;

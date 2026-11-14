@@ -59,7 +59,8 @@ export default function App() {
             <Route path="bau" element={<Arsenal />} />
             <Route path="cursos" element={<Cursos />} />
             <Route path="cursos/cadastro" element={<CadastroCursosPage />} />
-            <Route path="anuncio" element={<Anuncio />} />
+            <Route path="mural" element={<Anuncio />} />
+            <Route path="anuncio" element={<Navigate to="/painel/mural" replace />} />
             <Route path="entrada-saida" element={<EntradaSaida />} />
             <Route path="aparencia" element={<Aparencia />} />
             <Route path="equipe" element={<Equipe />} />
