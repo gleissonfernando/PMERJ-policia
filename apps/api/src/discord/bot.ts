@@ -652,6 +652,22 @@ export function getMember(userId: string): Promise<MembroDiscord | null> {
   }, null);
 }
 
+/**
+ * Como getMember, mas separa "saiu do servidor" (404) de falha momentânea do Discord:
+ * rotinas automáticas só desistem de alguém quando é certeza que ele saiu.
+ */
+export async function getMemberStatus(userId: string): Promise<{ membro: MembroDiscord } | { saiu: true } | { erro: true }> {
+  if (!botAtivo) return { erro: true };
+  try {
+    const res = await call("GET", `/guilds/${env.DISCORD_GUILD_ID}/members/${userId}`);
+    if (res.ok) return { membro: (await res.json()) as MembroDiscord };
+    return res.status === 404 ? { saiu: true } : { erro: true };
+  } catch (err) {
+    console.warn("[bot] falha em ler membro:", err instanceof Error ? err.message : err);
+    return { erro: true };
+  }
+}
+
 /** O bot reage a uma mensagem (ex.: 🎉 no anúncio de promoção). */
 export function addReaction(channelId: string, messageId: string, emoji: string): Promise<boolean> {
   if (!botAtivo) return Promise.resolve(false);

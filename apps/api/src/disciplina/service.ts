@@ -11,6 +11,7 @@ import {
   executeWebhook,
   FLAG_COMPONENTS_V2,
   getMember,
+  getMemberStatus,
   kickMember,
   postMessage,
   removeRole,
@@ -141,6 +142,87 @@ export async function removerAdvertencia(alvoId: string, motivo: string | null, 
   const canal = disciplinaStore.config().canalAdvertenciaId;
   if (canal) await postMessage(canal, anuncio(0x22c55e, "### ✅ Advertência removida", `<@${alvoId}> **teve a advertência removida**${atual ? ` (${atual.nome})` : ""}.`, r));
   return r.ok ? { ok: true, valor: r } : falha("cargo_recusado");
+}
+
+/* ---------- Expiração automática ---------- */
+
+const DIA = 86_400_000;
+const SISTEMA: Quem = { id: "sistema", nome: "Sistema (expiração automática)" };
+
+/**
+ * Advertências em vigor: a ÚLTIMA medida de cada pessoa, quando é uma advertência que ainda não expirou.
+ * Uma advertência nova substitui a anterior (o prazo recomeça); remoção ou exoneração encerram.
+ */
+export function advertenciasEmVigor(): RegistroDisciplinar[] {
+  const ultima = new Map<string, RegistroDisciplinar>();
+  for (const r of disciplinaStore.registros()) ultima.set(r.userId, r);
+  return [...ultima.values()].filter((r) => r.tipo === "advertencia" && !r.expirada);
+}
+
+/** Quando a advertência sai sozinha (null = expiração desligada). */
+export function expiraEm(r: RegistroDisciplinar): number | null {
+  const dias = disciplinaStore.config().diasExpiracao;
+  return dias > 0 ? r.em + dias * DIA : null;
+}
+
+async function expirar(r: RegistroDisciplinar, dias: number): Promise<void> {
+  const st = await getMemberStatus(r.userId);
+  if ("erro" in st) return; // Discord instável: tenta de novo na próxima rodada
+  r.expirada = true;
+  if ("saiu" in st) {
+    await disciplinaStore.salvar();
+    console.info(`[disciplina] advertência de discord:${r.userId} venceu, mas a pessoa não está mais no servidor`);
+    return;
+  }
+  const m = st.membro;
+  const cargos = disciplinaStore.config().niveis.map((n) => n.cargoId).filter((c): c is string => Boolean(c) && m.roles.includes(c!));
+  if (cargos.length === 0) {
+    // O cargo já foi tirado à mão no Discord: só encerra, sem anunciar.
+    await disciplinaStore.salvar();
+    console.info(`[disciplina] advertência de discord:${r.userId} venceu; o cargo já tinha sido retirado`);
+    return;
+  }
+  const nivel = nivelAtual(m.roles) ?? (r.nivel ? (disciplinaStore.config().niveis.find((n) => n.id === r.nivel!.id) ?? null) : null);
+  const res = await Promise.all(cargos.map((c) => removeRole(r.userId, c, `Advertência expirada após ${dias} dias`)));
+  const ok = res.every(Boolean);
+  const reg = await registrar("advertencia_removida", m, SISTEMA, { nivel, motivo: `Expirou automaticamente após ${dias} dias.`, ok });
+  reg.automatico = true;
+  await disciplinaStore.salvar();
+  const canal = disciplinaStore.config().canalAdvertenciaId;
+  if (canal) {
+    const frase = ok
+      ? `A advertência de <@${r.userId}>${nivel ? ` (${nivel.nome})` : ""} **expirou e foi removida automaticamente** após ${dias} dias.`
+      : `A advertência de <@${r.userId}>${nivel ? ` (${nivel.nome})` : ""} expirou após ${dias} dias, mas **o Discord recusou retirar o cargo**. Retire manualmente (o cargo do bot precisa estar acima).`;
+    await postMessage(canal, anuncio(ok ? 0x22c55e : 0xf59e0b, ok ? "### ⌛ Advertência expirada" : "### ⚠️ Advertência expirada · falha ao retirar o cargo", frase, reg));
+  }
+  console.info(`[disciplina] advertência${nivel ? ` ${nivel.nome}` : ""} de discord:${r.userId} expirou após ${dias} dias (${ok ? "cargo retirado" : "Discord recusou retirar o cargo"})`);
+}
+
+let conferindo = false;
+
+/** Retira as advertências que passaram do prazo. Roda sozinha de tempos em tempos. */
+export async function verificarExpiracoes(): Promise<void> {
+  const dias = disciplinaStore.config().diasExpiracao;
+  if (!dias || conferindo) return;
+  conferindo = true;
+  try {
+    const agora = Date.now();
+    for (const r of advertenciasEmVigor()) {
+      if (agora < r.em + dias * DIA) continue;
+      try {
+        await expirar(r, dias);
+      } catch (err) {
+        console.warn(`[disciplina] falha ao expirar a advertência de discord:${r.userId}:`, err instanceof Error ? err.message : err);
+      }
+    }
+  } finally {
+    conferindo = false;
+  }
+}
+
+export function iniciarRotinaExpiracao(): void {
+  setTimeout(() => void verificarExpiracoes(), 60_000).unref(); // depois do bot conectar
+  setInterval(() => void verificarExpiracoes(), 10 * 60_000).unref();
 }
 
 /* ---------- Exoneração ---------- */

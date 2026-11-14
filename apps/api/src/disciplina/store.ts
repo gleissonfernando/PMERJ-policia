@@ -21,6 +21,8 @@ export interface DisciplinaConfig {
   niveis: NivelAdvertencia[];
   canalAdvertenciaId: string | null;
   canalExoneracaoId: string | null;
+  /** A advertência sai sozinha depois de tantos dias (contados da mais recente). 0 = não expira. */
+  diasExpiracao: number;
   painel: { canalId: string; mensagemId: string } | null;
   atualizadoEm: number;
   atualizadoPor: string | null;
@@ -42,6 +44,10 @@ export interface RegistroDisciplinar {
   em: number;
   /** Cargo trocado / expulsão feita pelo bot. */
   ok: boolean;
+  /** Advertência: já passou pela expiração automática (não é conferida de novo). */
+  expirada?: boolean;
+  /** Remoção feita pela rotina de expiração, não por uma pessoa. */
+  automatico?: boolean;
 }
 
 export type StatusReuniao = "aguardando" | "iniciada" | "encerrada";
@@ -82,6 +88,7 @@ export const DEFAULT_DISCIPLINA: DisciplinaConfig = {
   ],
   canalAdvertenciaId: null,
   canalExoneracaoId: null,
+  diasExpiracao: 15,
   painel: null,
   atualizadoEm: 0,
   atualizadoPor: null,

@@ -14,12 +14,14 @@ export interface DisciplinaConfig {
   niveis: NivelAdvertencia[]
   canalAdvertenciaId: string | null
   canalExoneracaoId: string | null
+  /** A advertência sai sozinha depois de tantos dias (contados da mais recente). 0 = não expira. */
+  diasExpiracao: number
   painel: { canalId: string; mensagemId: string } | null
   atualizadoEm: number
   atualizadoPor: string | null
 }
 
-export type DisciplinaInput = Pick<DisciplinaConfig, 'cargosGestao' | 'categoriaId' | 'niveis' | 'canalAdvertenciaId' | 'canalExoneracaoId'>
+export type DisciplinaInput = Pick<DisciplinaConfig, 'cargosGestao' | 'categoriaId' | 'niveis' | 'canalAdvertenciaId' | 'canalExoneracaoId' | 'diasExpiracao'>
 
 export interface RegistroDisciplinar {
   id: string
@@ -33,6 +35,12 @@ export interface RegistroDisciplinar {
   por: { id: string; nome: string }
   em: number
   ok: boolean
+  /** Advertência que ainda vale (última medida da pessoa). */
+  emVigor?: boolean
+  /** Quando a advertência em vigor sai sozinha (null = expiração desligada). */
+  expiraEm?: number | null
+  /** Remoção feita pela expiração automática. */
+  automatico?: boolean
 }
 
 export interface Reuniao {
@@ -73,6 +81,7 @@ const ERROS: Record<string, string> = {
   cargo_repetido: 'Dois níveis não podem usar o mesmo cargo.',
   niveis_repetidos: 'Há níveis repetidos.',
   canal_invalido: 'Escolha um canal.',
+  dias_invalidos: 'O prazo de expiração vai de 0 (não expira) a 365 dias.',
   bot_desligado: 'O bot não está configurado no servidor.',
   falha_publicar: 'O Discord recusou a mensagem. Confira as permissões do bot no canal.',
   proibido: 'Você não tem permissão para isso.',

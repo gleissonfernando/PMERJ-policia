@@ -15,6 +15,7 @@ import { atualizarPaineisPublicados as atualizarPaineisAssuncao, handleAssuncaoI
 import { corregedoriaRoutes } from "./corregedoria/routes.js";
 import { disciplinaRoutes } from "./disciplina/routes.js";
 import { aoMensagemNaReuniao, atualizarPainelPublicado as atualizarPainelDisciplina, handleDisciplinaInteraction } from "./disciplina/discord.js";
+import { iniciarRotinaExpiracao } from "./disciplina/service.js";
 import { aoMensagemNoTicket, atualizarPainelPublicado as atualizarPainelCorregedoria, handleCorregedoriaInteraction } from "./corregedoria/discord.js";
 import { promocaoRoutes } from "./promocao/routes.js";
 import { pontoRoutes } from "./ponto/routes.js";
@@ -223,6 +224,8 @@ iniciarRotinaInatividade();
 // Sistema de Horas: alerta "apto para promoção" quando bate as horas; promovido → alerta atualizado.
 onCargosAlterados(async (userId) => void (userId === "*" ? verificarTodasHoras() : verificarHoras(userId)));
 iniciarRotinaHoras();
+// Disciplina: advertência sai sozinha depois do prazo (padrão 15 dias), com registro e aviso no canal.
+iniciarRotinaExpiracao();
 // Funcional = fonte única das patentes: mudou lá → hierarquia redesenha e o Sistema de Horas reconfere.
 onPatentesMudaram(() => {
   atualizarHierarquia();

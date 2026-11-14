@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, CalendarClock, Gavel, Info, KeyRound, Loader2, Lock, Megaphone, MessageSquareShare, Plus, ScrollText, Send, Settings2, Trash2, TriangleAlert } from 'lucide-react'
+import { ArrowDown, ArrowUp, CalendarClock, Gavel, Hourglass, Info, KeyRound, Loader2, Lock, Megaphone, MessageSquareShare, Plus, ScrollText, Send, Settings2, Trash2, TriangleAlert } from 'lucide-react'
 import { CargoSelect } from '@/components/discord/CargoSelect'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
@@ -109,6 +109,16 @@ function Registros({ data }: { data: DisciplinaEstado }) {
                       <TriangleAlert className="size-3" /> {r.tipo === 'exoneracao' ? 'expulsão recusada' : 'cargo não trocado'}
                     </span>
                   )}
+                  {r.emVigor && r.expiraEm && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted" title={`Sai sozinha em ${fmtDataHora(r.expiraEm)}`}>
+                      <Hourglass className="size-3" /> expira {fmtRelativo(r.expiraEm)}
+                    </span>
+                  )}
+                  {r.automatico && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted">
+                      <Hourglass className="size-3" /> automática
+                    </span>
+                  )}
                 </div>
                 <div className="mt-0.5 truncate text-xs text-muted">
                   @{r.username} · por {r.por.nome}
@@ -162,8 +172,8 @@ function Reunioes({ data }: { data: DisciplinaEstado }) {
 /* ---------- Configurações ---------- */
 
 function toInput(d: DisciplinaEstado): DisciplinaInput {
-  const { cargosGestao, categoriaId, niveis, canalAdvertenciaId, canalExoneracaoId } = d.config
-  return structuredClone({ cargosGestao, categoriaId, niveis, canalAdvertenciaId, canalExoneracaoId })
+  const { cargosGestao, categoriaId, niveis, canalAdvertenciaId, canalExoneracaoId, diasExpiracao } = d.config
+  return structuredClone({ cargosGestao, categoriaId, niveis, canalAdvertenciaId, canalExoneracaoId, diasExpiracao })
 }
 
 function Config({ data, disc }: { data: DisciplinaEstado; disc: DisciplinaApi }) {
@@ -276,6 +286,28 @@ function Config({ data, disc }: { data: DisciplinaEstado; disc: DisciplinaApi })
             </li>
           ))}
         </ol>
+      </Card>
+
+      <Card>
+        <CardHeader icon={<Hourglass className="size-4.5" />} title="Expiração automática" hint="A advertência sai sozinha depois do prazo, contado da advertência mais recente da pessoa." />
+        <div className="grid gap-3 p-6 sm:max-w-sm">
+          <Field
+            label="Prazo (dias)"
+            htmlFor="dc-expira"
+            hint={draft.diasExpiracao > 0 ? `O bot retira o cargo de advertência ${draft.diasExpiracao} ${draft.diasExpiracao === 1 ? 'dia' : 'dias'} depois, registra no histórico e avisa no canal de advertências.` : '0 = a advertência só sai quando alguém remover.'}
+          >
+            <Input
+              id="dc-expira"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={365}
+              value={Number.isFinite(draft.diasExpiracao) ? draft.diasExpiracao : ''}
+              aria-invalid={!Number.isInteger(draft.diasExpiracao) || draft.diasExpiracao < 0 || draft.diasExpiracao > 365}
+              onChange={(e) => patch({ diasExpiracao: e.target.value === '' ? NaN : Math.trunc(Number(e.target.value)) })}
+            />
+          </Field>
+        </div>
       </Card>
 
       <p className="flex items-start gap-2 rounded-xl border border-line bg-surface-2/50 px-4 py-3 text-xs text-muted">

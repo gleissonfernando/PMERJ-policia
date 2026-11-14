@@ -6,7 +6,7 @@ import { botAtivo, listCategories, listRoles, listTextChannels, memberRoles } fr
 import { gatewayStatus } from "../discord/gateway.js";
 import { rateLimit } from "../security/rate-limit.js";
 import { atualizarPainelPublicado, publicarPainel } from "./discord.js";
-import { podeGerir } from "./service.js";
+import { advertenciasEmVigor, expiraEm, podeGerir, verificarExpiracoes } from "./service.js";
 import { disciplinaStore } from "./store.js";
 
 const snowflake = z.string().regex(/^\d{17,20}$/);
@@ -29,6 +29,8 @@ const configBody = z
       .max(10, "muitos_niveis"),
     canalAdvertenciaId: snowflake.nullable(),
     canalExoneracaoId: snowflake.nullable(),
+    // 0 = advertência não expira sozinha.
+    diasExpiracao: z.number().int("dias_invalidos").min(0, "dias_invalidos").max(365, "dias_invalidos"),
   })
   .superRefine((c, ctx) => {
     const cargos = c.niveis.map((n) => n.cargoId).filter(Boolean);
@@ -42,6 +44,15 @@ function issueCode(err: z.ZodError): string {
   return /^[a-z_]+$/.test(msg) ? msg : "dados_invalidos";
 }
 
+/** Últimos 100 registros; advertência em vigor leva a data em que sai sozinha. */
+function comExpiracao() {
+  const emVigor = new Set(advertenciasEmVigor().map((r) => r.id));
+  return [...disciplinaStore.registros()]
+    .reverse()
+    .slice(0, 100)
+    .map((r) => ({ ...r, emVigor: emVigor.has(r.id), expiraEm: emVigor.has(r.id) ? expiraEm(r) : null }));
+}
+
 async function estado(session: Session) {
   const admin = isAdmin(session);
   const gestao = podeGerir((await memberRoles(session.user.id)) ?? session.roles);
@@ -53,7 +64,7 @@ async function estado(session: Session) {
     gestao,
     botAtivo,
     gateway: gatewayStatus(),
-    registros: ver ? [...disciplinaStore.registros()].reverse().slice(0, 100) : [],
+    registros: ver ? comExpiracao() : [],
     reunioes: ver
       ? [...disciplinaStore.reunioes()]
           .reverse()
@@ -79,6 +90,7 @@ disciplinaRoutes.put("/config", writeLimiter, requireAdmin, async (c) => {
   if (!parsed.success) return c.json({ error: issueCode(parsed.error) }, 422);
   await disciplinaStore.saveConfig({ ...parsed.data, painel: disciplinaStore.config().painel, atualizadoEm: Date.now(), atualizadoPor: session.user.id });
   void atualizarPainelPublicado();
+  void verificarExpiracoes(); // prazo encurtado: quem já passou sai agora
   console.info(`[disciplina] configuração alterada por discord:${session.user.id}`);
   return c.json(await estado(session));
 });
