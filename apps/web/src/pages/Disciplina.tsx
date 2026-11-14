@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp, CalendarClock, Gavel, Info, KeyRound, Loader2, Lock, Megaphone, MessageSquareShare, Plus, ScrollText, Send, Settings2, Trash2, TriangleAlert } from 'lucide-react'
+import { CargoSelect } from '@/components/discord/CargoSelect'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { BotStatus } from '@/components/discord/BotStatus'
@@ -260,14 +261,7 @@ function Config({ data, disc }: { data: DisciplinaEstado; disc: DisciplinaApi })
             <li key={n.id} className="grid items-center gap-3 px-6 py-3 sm:grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1.2fr)_auto]">
               <span className="font-display text-lg text-[#f59e0b] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
               <Input aria-label={`Nome do nível ${i + 1}`} value={n.nome} maxLength={40} aria-invalid={n.nome.trim().length < 2} onChange={(e) => setNivel(i, { nome: e.target.value })} />
-              <Select aria-label={`Cargo do nível ${n.nome}`} value={n.cargoId ?? ''} onChange={(e) => setNivel(i, { cargoId: e.target.value || null })}>
-                <option value="">Nenhum cargo</option>
-                {data.cargos.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.nome}
-                  </option>
-                ))}
-              </Select>
+              <CargoSelect aria-label={`Cargo do nível ${n.nome}`} cargos={data.cargos} value={n.cargoId ?? null} onChange={(cargoId) => setNivel(i, { cargoId })} />
               <div className="flex">
                 <IconBtn label="Subir" disabled={i === 0} onClick={() => mover(i, -1)}>
                   <ArrowUp className="size-4" />

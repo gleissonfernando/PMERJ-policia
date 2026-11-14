@@ -1,7 +1,8 @@
 import { Check, Crown, History, Loader2, Lock, Pencil, Search, ShieldCheck, Trash2, UserPlus, UsersRound, X } from 'lucide-react'
+import { CargoSelect } from '@/components/discord/CargoSelect'
 import { useEffect, useMemo, useState } from 'react'
 import { EmptyState } from '@/components/EmptyState'
-import { Button, Card, CardHeader, Field, Input, Select } from '@/components/form'
+import { Button, Card, CardHeader, Field, Input } from '@/components/form'
 import { Alert } from '@/components/ui'
 import { avatarUrl } from '@/lib/api'
 import { cn } from '@/lib/cn'
@@ -325,14 +326,7 @@ function Editor({ data, api, membro, onFechar }: { data: EquipeEstado; api: Equi
         )}
 
         <Field label="Cargo do Discord (opcional)" htmlFor="eq-cargo" hint="Entregue ao salvar e retirado se a pessoa sair da equipe.">
-          <Select id="eq-cargo" value={cargo ?? ''} onChange={(e) => setCargo(e.target.value || null)}>
-            <option value="">Nenhum cargo</option>
-            {data.cargos.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.nome}
-              </option>
-            ))}
-          </Select>
+          <CargoSelect id="eq-cargo" cargos={data.cargos} value={cargo ?? null} onChange={setCargo} />
         </Field>
 
         {erro && <Alert>{erro}</Alert>}

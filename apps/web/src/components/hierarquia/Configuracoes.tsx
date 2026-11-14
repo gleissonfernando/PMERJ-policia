@@ -1,9 +1,10 @@
 import { ArrowDown, ArrowDownWideNarrow, ArrowUp, Check, ExternalLink, Hash, Layers, Link2, Palette, Plus, RefreshCw, Send, Trash2 } from 'lucide-react'
+import { CargoSelect } from '@/components/discord/CargoSelect'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { BotStatus } from '@/components/discord/BotStatus'
 import { CanalSelect } from '@/components/discord/CanalSelect'
-import { Button, Card, CardHeader, Field, Input, Select, Switch } from '@/components/form'
+import { Button, Card, CardHeader, Field, Input, Switch } from '@/components/form'
 import { SaveBar } from '@/components/SaveBar'
 import { Alert } from '@/components/ui'
 import { cn } from '@/lib/cn'
@@ -213,14 +214,18 @@ function Niveis({ data, niveis, onChange, extras }: { data: HierarquiaEstado; ni
       )}
 
       <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-4 sm:px-6">
-        <Select aria-label="Cargo para adicionar" value={novo} onChange={(e) => setNovo(e.target.value)} className="h-10 min-w-0 flex-1 sm:max-w-sm" disabled={!disponiveis.length || niveis.length >= data.limites.niveis}>
-          <option value="">{disponiveis.length ? 'Escolher cargo para adicionar…' : 'Todos os cargos já estão na hierarquia'}</option>
-          {disponiveis.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.nome}
-            </option>
-          ))}
-        </Select>
+        <div className="min-w-0 flex-1 sm:max-w-sm">
+          <CargoSelect
+            aria-label="Cargo para adicionar"
+            cargos={disponiveis}
+            value={novo || null}
+            onChange={(cargoId) => setNovo(cargoId ?? '')}
+            vazio={null}
+            placeholder={disponiveis.length ? 'Escolher cargo para adicionar…' : 'Todos os cargos já estão na hierarquia'}
+            className="h-10"
+            disabled={niveis.length >= data.limites.niveis}
+          />
+        </div>
         <Button size="md" onClick={adicionar} disabled={!novo}>
           <Plus className="size-4" /> Adicionar nível
         </Button>

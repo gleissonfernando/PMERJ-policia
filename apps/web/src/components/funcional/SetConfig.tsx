@@ -1,4 +1,5 @@
 import { Building2, Fingerprint, Info, Link2, ListChecks, Medal, MessageSquareShare, ScrollText, Send, ShieldCheck, Wand2, Zap } from 'lucide-react'
+import { CargoSelect } from '@/components/discord/CargoSelect'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { BotStatus } from '@/components/discord/BotStatus'
@@ -368,19 +369,13 @@ function AprovacaoConfig({ data, draft, patch }: { data: SetEstado; draft: SetCo
                     <span className="mr-2 font-display font-semibold tracking-wide text-primary-2">{p.prefixo || '—'}</span>
                     {p.nome || <span className="text-muted">Sem nome</span>}
                   </span>
-                  <Select
+                  <CargoSelect
                     aria-label={`Cargo da patente ${p.nome}`}
-                    value={p.cargoId ?? ''}
-                    onChange={(e) => patch({ patentes: draft.patentes.map((x, j) => (j === i ? { ...x, cargoId: e.target.value || null } : x)) })}
+                    cargos={data.cargos}
+                    value={p.cargoId ?? null}
+                    onChange={(cargoId) => patch({ patentes: draft.patentes.map((x, j) => (j === i ? { ...x, cargoId } : x)) })}
                     className="h-10"
-                  >
-                    <option value="">Nenhum cargo</option>
-                    {data.cargos.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.nome}
-                      </option>
-                    ))}
-                  </Select>
+                  />
                 </li>
               ))}
             </ul>

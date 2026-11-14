@@ -1,4 +1,5 @@
 import { Award, BookOpen, GraduationCap, Info, KeyRound, MessageSquareShare, Plus, ShieldCheck, Trash2, UserMinus } from 'lucide-react'
+import { CargoSelect } from '@/components/discord/CargoSelect'
 import { useMemo, useState, type ReactNode } from 'react'
 import { CanalSelect } from '@/components/discord/CanalSelect'
 import { CargoPicker } from '@/components/discord/CargoPicker'
@@ -289,15 +290,7 @@ function EditorCurso({
         <CardHeader icon={<Award className="size-4.5" />} title="Cargo do curso" hint="Entregue automaticamente a todos os participantes quando a turma é finalizada." />
         <div className="grid gap-3 p-6">
           <Field label="Cargo entregue ao concluir" htmlFor={id('cargo')}>
-            <Select id={id('cargo')} value={curso.cargoId ?? ''} onChange={(e) => onChange({ cargoId: e.target.value || null })} disabled={visao.cargos.length === 0}>
-              <option value="">Nenhum cargo</option>
-              {curso.cargoId && !visao.cargos.some((c) => c.id === curso.cargoId) && <option value={curso.cargoId}>Cargo indisponível ({curso.cargoId})</option>}
-              {visao.cargos.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nome}
-                </option>
-              ))}
-            </Select>
+            <CargoSelect id={id('cargo')} cargos={visao.cargos} value={curso.cargoId} onChange={(cargoId) => onChange({ cargoId })} />
           </Field>
           <p className="text-xs text-muted">
             O cargo do bot precisa ficar <span className="font-semibold text-ink">acima</span> deste cargo. Remover o curso (/remover curso) retira o cargo.
