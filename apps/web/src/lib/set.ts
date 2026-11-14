@@ -129,7 +129,9 @@ const ERROS: Record<string, string> = {
 
 export function erroSet(err: unknown): string {
   if (err instanceof ApiError) return ERROS[err.message] ?? 'Não foi possível concluir. Verifique os dados e tente novamente.'
-  return 'Falha de conexão com o servidor.'
+  console.error('[set] falha', err)
+  const detalhe = err instanceof Error ? `${err.name}: ${err.message}` : String(err)
+  return `Falha de conexão com o servidor. (${detalhe.slice(0, 160)})`
 }
 
 /** Estado do Pedir Set + ações. Atualiza ao voltar para a aba. */

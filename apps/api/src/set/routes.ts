@@ -119,7 +119,18 @@ const writeLimiter = rateLimit({ name: "set", limit: 30, windowMs: 60_000 });
 
 setRoutes.use("*", requirePainel);
 
-setRoutes.get("/", async (c) => c.json(await estado(c.get("session"))));
+setRoutes.get("/", async (c) => {
+  const session = c.get("session");
+  const inicio = Date.now();
+  try {
+    const corpo = JSON.stringify(await estado(session));
+    console.info(`[set] painel discord:${session.user.id} ok ${Date.now() - inicio}ms ${corpo.length}B`);
+    return c.body(corpo, 200, { "Content-Type": "application/json; charset=UTF-8" });
+  } catch (err) {
+    console.error(`[set] painel discord:${session.user.id} FALHOU ${Date.now() - inicio}ms`, err);
+    throw err;
+  }
+});
 
 /** Pedir set (aplica na hora no modo automático; vira pedido no modo aprovação). */
 setRoutes.post("/", writeLimiter, async (c) => {
