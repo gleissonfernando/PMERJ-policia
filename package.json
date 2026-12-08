@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "concurrently": "^10.0.7",
-    "discloud.app": "^2.0.4"
+    "discloud.app": "^2.0.4",
+    "typescript": "~7.0.2"
   }
 }

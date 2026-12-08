@@ -26,6 +26,19 @@ for (const need of ["apps/api/dist/main.js", "apps/web/dist/index.html"]) {
   if (!existsSync(resolve(root, need))) fail(`${need} não existe. Rode "npm run build" antes.`);
 }
 
+// O servidor compilado resolve o front em apps/api/dist/web.
+const webBuild = resolve(root, "apps/web/dist");
+const serverWebBuild = resolve(root, "apps/api/dist/web");
+if (!existsSync(serverWebBuild)) {
+  const copy = spawnSync(
+    process.platform === "win32" ? "robocopy" : "cp",
+    process.platform === "win32" ? [webBuild, serverWebBuild, "/E"] : ["-R", webBuild, serverWebBuild],
+    { cwd: root, stdio: "inherit" },
+  );
+  if (copy.error) fail(`NÃ£o foi possÃ­vel incluir o build web: ${copy.error.message}`);
+  if (copy.status !== 0 && !(process.platform === "win32" && copy.status < 8)) fail("NÃ£o foi possÃ­vel incluir o build web.");
+}
+
 const config = readEnv(resolve(root, "discloud.config"));
 const env = readEnv(resolve(root, ".env.discloud"));
 const avisos = [];
@@ -43,7 +56,7 @@ if (!existsSync(resolve(root, ".env.discloud"))) {
 const entradas = [
   ...new Set(
     lines(resolve(root, ".discloudignore"))
-      .filter((l) => l.startsWith("!") && !l.endsWith("/**"))
+      .filter((l) => l.startsWith("!") && !l.endsWith("/**") && !l.endsWith("/"))
       .map((l) => l.slice(1)),
   ),
 ].filter((e) => existsSync(resolve(root, e)));

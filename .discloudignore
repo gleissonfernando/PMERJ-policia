@@ -3,12 +3,14 @@
 *
 !discloud.config
 !package.json
-!package-lock.json
+!.env.discloud.example
 !scripts
 !scripts/**
 !apps/api/package.json
 !apps/api/dist
 !apps/api/dist/**
+!apps/api/dist/web
+!apps/api/dist/web/**
 !apps/api/assets
 !apps/api/assets/**
 !apps/web/package.json
